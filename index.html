@@ -112,6 +112,13 @@ header.top {
   background: linear-gradient(to bottom, rgba(18,22,26,.92), rgba(18,22,26,.55) 60%, transparent);
   padding-bottom: 28px;
 }
+.topbar { background: #0b0e11; border-bottom: 1px solid var(--line); }
+header.top .topbar .wrap {
+  justify-content: flex-end; gap: 8px 22px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 7px;
+  font-family: var(--display); font-weight: 600; font-size: .98rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mute);
+}
+.topbar a { color: var(--ember); text-decoration: none; font-weight: 800; font-variant-numeric: tabular-nums; }
+.topbar a:hover { text-decoration: underline; }
 header.top .wrap {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
   padding-top: 22px; padding-bottom: 22px;
@@ -320,6 +327,7 @@ details p { color: var(--mute); padding: 0 0 24px; max-width: 36em; }
 .checks input:focus-visible + span { outline: 2px solid var(--ember); outline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }
 button.btn { cursor: pointer; border-radius: 0; }
+button.btn:disabled { opacity: .7; cursor: default; }
 .hint { color: var(--mute); font-size: 1rem; line-height: 1.45; max-width: 44em; }
 .status { font-size: 1.1rem; color: var(--ember); min-height: 1.5em; }
 .status:empty { display: none; }
@@ -339,7 +347,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
   nav.links a:not(.btn) { display: none; }
   .hero .wrap { grid-template-columns: 1fr; }
   .hero-photo {
-    position: absolute; inset: 58px 0 auto 0; width: 100%; height: clamp(330px, 84vw, 640px); min-height: 0; margin: 0;
+    position: absolute; inset: 94px 0 auto 0; width: 100%; height: clamp(330px, 84vw, 640px); min-height: 0; margin: 0;
   }
   header.top { background: var(--wall); padding-bottom: 0; }
   header.top .wrap { padding-top: 12px; padding-bottom: 12px; }
@@ -349,7 +357,9 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
     mask-image: linear-gradient(to top, transparent 0, #000 42%);
     -webkit-mask-composite: source-over; mask-composite: add;
   }
-  .hero-copy { padding-top: clamp(340px, calc(74vw + 50px), 620px); }
+  .hero-copy { padding-top: clamp(376px, calc(74vw + 86px), 656px); }
+  header.top .topbar .wrap { justify-content: flex-start; padding-top: 8px; padding-bottom: 7px; }
+  .topbar span { display: none; }
   .hero h1 { margin-right: 0; font-size: clamp(3.9rem, 17vw, 7rem); }
   .origin .wrap, .faq .wrap, .invest .panel, .fit-grid, .clinic, .apply-form { grid-template-columns: 1fr; }
   .pillar-list li { grid-template-columns: 1fr; }
@@ -371,6 +381,12 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 <body>
 
 <header class="top">
+  <div class="topbar">
+    <div class="wrap">
+      <span>Call, text, or WhatsApp</span>
+      <a href="https://wa.me/17086649771" target="_blank" rel="noopener">WhatsApp 708-664-9771</a>
+    </div>
+  </div>
   <div class="wrap">
     <a class="mark" href="#top" aria-label="Heartwood Fitness, home">Heart<span>wood</span> Fitness</a>
     <nav class="links" aria-label="Sections">
@@ -593,8 +609,8 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
     <div class="apply-head">
       <p class="label">Apply</p>
       <h2 id="apply-h">Start with <em>one honest message.</em></h2>
-      <p class="lede">Tell us where you are and what you want to change. You will get a personal reply by call or text.</p>
-      <p class="phone">Or call or text <a href="tel:+17086649771">708-664-9771</a></p>
+      <p class="lede">Tell us where you are and what you want to change. You will get a personal reply by call, text, or WhatsApp.</p>
+      <p class="phone">Or call, text, or <a href="https://wa.me/17086649771" target="_blank" rel="noopener">WhatsApp</a> <a href="tel:+17086649771">708-664-9771</a></p>
     </div>
     <form class="apply-form" id="apply-form" novalidate>
       <div class="field">
@@ -644,6 +660,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
         <div class="checks">
           <label><input type="radio" id="f-c1" name="reach" value="Text" checked><span>Text</span></label>
           <label><input type="radio" id="f-c2" name="reach" value="Call"><span>Call</span></label>
+          <label><input type="radio" id="f-c3" name="reach" value="WhatsApp"><span>WhatsApp</span></label>
         </div>
       </fieldset>
       <div class="field">
@@ -656,10 +673,10 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
         </select>
       </div>
       <div class="field wide actions">
-        <button class="btn" type="submit">Text my application</button>
-        <button class="btn ghost" type="button" id="copy-btn">Copy it instead</button>
+        <button class="btn" type="submit" id="send-btn">Send my application</button>
       </div>
-      <p class="hint wide">The first button opens your messages app with your application written out and addressed to 708-664-9771. Nothing is sent until you press send. On a computer, copy it and text it from your phone.</p>
+      <input type="text" id="f-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <p class="hint wide">Your application goes straight to the coach and is not shared with anyone else.</p>
       <p class="status wide" id="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -670,7 +687,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 <footer>
   <div class="wrap">
     <a class="mark" href="#top">Heart<span>wood</span> Fitness</a>
-    <p>Heartwood Fitness. Private 1:1 strength, nutrition, and mindset coaching in Oak Park and River Forest, Illinois. Call or text <a href="tel:+17086649771">708-664-9771</a>.</p>
+    <p>Heartwood Fitness. Private 1:1 strength, nutrition, and mindset coaching in Oak Park and River Forest, Illinois. Call, text, or WhatsApp <a href="tel:+17086649771">708-664-9771</a>.</p>
     <div class="fine">
       <p>Coaching is education and training support. It is not medical care, dietetic treatment, or psychotherapy. Clinical care, including labs and hormone replacement protocols, is provided by a licensed clinician. Talk to your doctor before starting a new training, nutrition, or supplement plan.</p>
     </div>
@@ -678,14 +695,17 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 </footer>
 
 <script>
-// Application form: writes the answers into a text message addressed to the coach.
+// Application form: sends the answers to the coach through a mail relay.
 (function () {
   var form = document.getElementById('apply-form');
   if (!form) return;
   var status = document.getElementById('form-status');
-  var NUMBER = '+17086649771';
+  var btn = document.getElementById('send-btn');
+  var RELAY = 'https://formsubmit.co/ajax/' + atob('am9uYXRoYW4uZHJ5aHVyc3RAZ21haWwuY29t');
+  var FAILED = 'Your application could not be sent. Please message on WhatsApp or call 708-664-9771.';
   function val(id) { return document.getElementById(id).value.trim(); }
-  function build() {
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
     var ok = true, first = null;
     ['f-name', 'f-phone', 'f-goal'].forEach(function (id) {
       var el = document.getElementById(id), empty = !el.value.trim();
@@ -695,41 +715,40 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
     if (!ok) {
       status.textContent = 'Please add your name, your phone number, and what you want to change.';
       first.focus();
-      return null;
+      return;
     }
     var wants = Array.prototype.map.call(form.querySelectorAll('input[name="interest"]:checked'), function (c) { return c.value; });
-    var reach = form.querySelector('input[name="reach"]:checked').value;
-    return [
-      'Coaching application',
-      'Name: ' + val('f-name'),
-      'Phone: ' + val('f-phone'),
-      'Town: ' + val('f-town'),
-      'Experience: ' + val('f-exp'),
-      'Wants help with: ' + (wants.length ? wants.join(', ') : 'Not sure yet'),
-      'Goal: ' + val('f-goal'),
-      'Reach me by: ' + reach + ' (' + val('f-time').toLowerCase() + ')'
-    ].join('\n');
-  }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var msg = build();
-    if (!msg) return;
-    status.textContent = 'Opening your messages app. If nothing opens, use "Copy it instead" and text it to 708-664-9771.';
-    window.location.href = 'sms:' + NUMBER + '?&body=' + encodeURIComponent(msg);
-  });
-  document.getElementById('copy-btn').addEventListener('click', function () {
-    var msg = build();
-    if (!msg) return;
-    function done() { status.textContent = 'Copied. Text it to 708-664-9771.'; }
-    function fallback() {
-      var t = document.createElement('textarea');
-      t.value = msg; document.body.appendChild(t); t.select();
-      try { document.execCommand('copy'); done(); }
-      catch (err) { status.textContent = 'Copying is blocked in this browser. Call or text 708-664-9771.'; }
-      document.body.removeChild(t);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done, fallback);
-    else fallback();
+    var data = {
+      _subject: 'New coaching application: ' + val('f-name'),
+      _template: 'table',
+      _captcha: 'false',
+      _honey: val('f-hp'),
+      Name: val('f-name'),
+      Phone: val('f-phone'),
+      Town: val('f-town'),
+      Experience: val('f-exp'),
+      'Wants help with': wants.length ? wants.join(', ') : 'Not sure yet',
+      Goal: val('f-goal'),
+      'Reach by': form.querySelector('input[name="reach"]:checked').value,
+      'Best time': val('f-time')
+    };
+    btn.disabled = true;
+    btn.textContent = 'Sending';
+    status.textContent = '';
+    fetch(RELAY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (String(j.success) !== 'true') throw new Error('rejected');
+      form.reset();
+      btn.textContent = 'Application sent';
+      status.textContent = 'Thank you. Your application is in, and you will hear back personally.';
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = 'Send my application';
+      status.textContent = FAILED;
+    });
   });
 })();
 
