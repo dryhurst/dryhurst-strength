@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prairie Iron Coaching</title>
+<meta name="description" content="Private 1:1 strength and mindset coaching in Oak Park and River Forest, Illinois. Strength training, nutrition, body recomposition, mental health, and supplementation, with clinical care for health and wellness, labs, and hormone replacement protocols.">
+<link rel="canonical" href="https://dryhurst.github.io/prairie-iron/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prairie Iron Coaching">
+<meta property="og:description" content="Private 1:1 strength and mindset coaching in Oak Park and River Forest, Illinois.">
+<meta property="og:url" content="https://dryhurst.github.io/prairie-iron/">
+<meta property="og:image" content="https://dryhurst.github.io/prairie-iron/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312161a'/%3E%3Cpath fill-rule='evenodd' d='M20 12h14c8 0 13 5 13 12s-5 12-13 12h-6v16h-8zM28 20v8h5c3 0 5-1.5 5-4s-2-4-5-4z' fill='%23d4853f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/coach.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HealthAndBeautyBusiness",
+  "name": "Prairie Iron Coaching",
+  "description": "Private 1:1 strength and mindset coaching: strength training, nutrition, body recomposition, mental health, and supplementation. Clinical care for health and wellness, labs, and hormone replacement protocols.",
+  "url": "https://dryhurst.github.io/prairie-iron/",
+  "image": "https://dryhurst.github.io/prairie-iron/img/og.jpg",
+  "telephone": "+1-708-664-9771",
+  "areaServed": [
+    {"@type": "City", "name": "Oak Park", "containedInPlace": {"@type": "State", "name": "Illinois"}},
+    {"@type": "City", "name": "River Forest", "containedInPlace": {"@type": "State", "name": "Illinois"}}
+  ]
+}
+</script>
+<style>
+/* Layout idea: one dark room. Slate walls, a single warm light on the subject,
+   speckled floor at the bottom. Tall condensed type against a quiet serif. */
+:root {
+  color-scheme: dark;
+  --wall: #12161a;        /* slate-black wall */
+  --wall-2: #1a2026;      /* raised panel */
+  --line: #2c363e;        /* hairlines */
+  --bone: #eee9e1;        /* main text, the white of the sink and beard */
+  --mute: #9ba6ac;        /* secondary text, cool window light */
+  --ember: #d4853f;       /* the warm light on skin */
+  --ember-deep: #a85f24;
+  --display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue Condensed", Impact, sans-serif;
+  --body: "Newsreader", Georgia, "Times New Roman", serif;
+  --gutter: clamp(20px, 5vw, 72px);
+  --max: 1240px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--bone);
+  font-family: var(--body);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: .9;
+  letter-spacing: .005em;
+  margin: 0;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(2.75rem, 7vw, 5.25rem); }
+p { margin: 0; }
+.label {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+.lede { color: var(--mute); max-width: 34em; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: .8em 1.5em .72em;
+  border: 2px solid var(--ember);
+  background: var(--ember);
+  color: #16110b;
+  transition: background .15s, color .15s;
+}
+.btn:hover { background: transparent; color: var(--ember); }
+.btn.ghost { background: transparent; color: var(--bone); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--bone); color: var(--bone); }
+
+/* Header */
+header.top {
+  position: absolute; inset: 0 0 auto 0; z-index: 5;
+  background: linear-gradient(to bottom, rgba(18,22,26,.92), rgba(18,22,26,.55) 60%, transparent);
+  padding-bottom: 28px;
+}
+header.top .wrap {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding-top: 22px; padding-bottom: 22px;
+}
+.mark {
+  font-family: var(--display); font-weight: 900; font-size: 1.7rem;
+  letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+}
+.mark span { color: var(--ember); }
+nav.links { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 34px); }
+nav.links a {
+  font-family: var(--display); font-weight: 600; font-size: 1.02rem;
+  letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
+}
+nav.links a:not(.btn) { color: var(--bone); opacity: .82; }
+nav.links a:not(.btn):hover { opacity: 1; color: var(--ember); }
+nav.links .btn { font-size: 1rem; padding: .6em 1.1em .52em; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: end;
+  gap: 0;
+  position: relative;
+}
+.hero-copy {
+  position: relative; z-index: 2;
+  padding: clamp(120px, 15vw, 190px) 0 clamp(48px, 7vw, 96px);
+  display: grid; gap: 28px; justify-items: start;
+}
+.hero h1 {
+  font-size: clamp(4.25rem, 11.5vw, 10.25rem);
+  line-height: .84;
+  margin-right: -22%;
+}
+.hero h1 em { font-style: normal; color: var(--ember); display: block; }
+.hero .lede { font-size: 1.3rem; line-height: 1.45; color: var(--bone); opacity: .9; max-width: 27em; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-photo {
+  position: relative; align-self: stretch; min-height: 560px;
+  margin-right: calc(var(--gutter) * -1);
+}
+.hero-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 12%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34%), linear-gradient(to top, transparent 0, #000 26%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 34%), linear-gradient(to top, transparent 0, #000 26%);
+  mask-composite: intersect;
+}
+@media (min-width: 1300px) {
+  .hero-photo img {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34%, #000 86%, transparent 100%), linear-gradient(to top, transparent 0, #000 26%);
+    mask-image: linear-gradient(to right, transparent 0, #000 34%, #000 86%, transparent 100%), linear-gradient(to top, transparent 0, #000 26%);
+  }
+}
+.where {
+  border-top: 1px solid var(--line);
+  position: relative; z-index: 2;
+}
+.where .wrap {
+  display: flex; flex-wrap: wrap; gap: 8px 36px; padding-top: 16px; padding-bottom: 16px;
+  font-family: var(--display); font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  font-size: .95rem; color: var(--mute);
+}
+.where b { color: var(--bone); font-weight: 600; }
+
+/* Sections */
+section { padding: clamp(72px, 10vw, 136px) 0; }
+.sec-head { display: grid; gap: 18px; margin-bottom: clamp(36px, 5vw, 64px); }
+
+/* Name origin */
+.origin .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
+.origin blockquote {
+  margin: 0; font-size: clamp(1.6rem, 3.1vw, 2.45rem); line-height: 1.22; font-style: italic; text-wrap: balance;
+}
+.origin .body { display: grid; gap: 20px; color: var(--mute); max-width: 36em; }
+.origin .body strong { color: var(--bone); font-weight: 500; }
+
+/* Pillars */
+.pillars { background: var(--wall-2); border-block: 1px solid var(--line); }
+.pillar-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pillar-list li {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 12px clamp(24px, 5vw, 80px); align-items: baseline;
+  padding: clamp(24px, 3.2vw, 40px) 0; border-bottom: 1px solid var(--line);
+}
+.pillar-list h3 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); transition: color .15s; }
+.pillar-list li:hover h3 { color: var(--ember); }
+.pillar-list p { color: var(--mute); max-width: 33em; }
+
+.clinic {
+  margin-top: clamp(36px, 5vw, 64px); background: var(--wall); border-left: 4px solid var(--ember);
+  padding: clamp(26px, 4vw, 52px);
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px clamp(24px, 5vw, 80px); align-items: start;
+}
+.clinic .head { display: grid; gap: 14px; }
+.clinic h3 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+.clinic .text { display: grid; gap: 18px; color: var(--mute); max-width: 33em; }
+.clinic ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.clinic ul li {
+  font-family: var(--display); font-weight: 800; font-size: 1.05rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--bone); border: 1px solid var(--line); padding: .5em .9em .42em;
+}
+
+/* Process */
+.steps {
+  list-style: none; margin: 0; padding: 0; counter-reset: step;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+  border-top: 2px solid var(--ember);
+}
+.steps li {
+  counter-increment: step; padding: 22px 22px 0 0; display: grid; gap: 10px; align-content: start;
+}
+.steps li::before {
+  content: "0" counter(step);
+  font-family: var(--display); font-weight: 900; font-size: 3.4rem; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1.5px var(--ember);
+}
+.steps h3 { font-size: 1.75rem; font-weight: 800; letter-spacing: .03em; }
+.steps p { color: var(--mute); font-size: 1.06rem; line-height: 1.5; }
+
+/* Fit */
+.fit { background: var(--wall-2); border-block: 1px solid var(--line); }
+.fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); }
+.fit-col { display: grid; gap: 20px; align-content: start; }
+.fit-col h3 { font-size: 1.9rem; font-weight: 800; letter-spacing: .03em; }
+.fit-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.fit-col li { padding-left: 34px; position: relative; }
+.fit-col li::before {
+  content: ""; position: absolute; left: 0; top: .72em; width: 20px; height: 2px; background: var(--ember);
+}
+.fit-col.no h3, .fit-col.no li { color: var(--mute); }
+.fit-col.no li::before { background: var(--line); }
+
+/* Investment: the speckled floor */
+.invest {
+  position: relative; background-color: #d9d5cd; background-image: var(--terrazzo, none);
+  background-size: 360px 360px; color: #14181c;
+}
+.invest .panel {
+  background: var(--wall); color: var(--bone);
+  padding: clamp(32px, 6vw, 80px);
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 72px); align-items: end;
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.6);
+}
+.invest .panel .text { display: grid; gap: 20px; }
+.invest .panel p { color: var(--mute); max-width: 32em; }
+.invest .panel .side { display: grid; gap: 18px; justify-items: start; }
+.invest .panel .side p { color: var(--bone); font-style: italic; font-size: 1.35rem; line-height: 1.3; }
+
+/* FAQ */
+.faq .wrap { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
+.faq-list { border-top: 1px solid var(--line); }
+details { border-bottom: 1px solid var(--line); }
+summary {
+  cursor: pointer; list-style: none; padding: 22px 44px 20px 0; position: relative;
+  font-family: var(--display); font-weight: 800; font-size: 1.6rem; letter-spacing: .03em; text-transform: uppercase; line-height: 1.05;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "+"; position: absolute; right: 4px; top: 16px; font-size: 2rem; font-weight: 600; color: var(--ember);
+}
+details[open] summary::after { content: "\2212"; }
+details p { color: var(--mute); padding: 0 0 24px; max-width: 36em; }
+
+/* Apply */
+.apply { border-top: 1px solid var(--line); }
+.apply .wrap { display: grid; gap: clamp(36px, 5vw, 64px); }
+.apply-head { display: grid; gap: 24px; justify-items: start; }
+.apply h2 { font-size: clamp(3.5rem, 11vw, 9rem); line-height: .84; }
+.apply h2 em { font-style: normal; color: var(--ember); }
+.apply .phone { font-family: var(--display); font-weight: 800; font-size: 1.7rem; letter-spacing: .06em; text-transform: uppercase; }
+.apply .phone a { color: var(--ember); text-decoration: none; font-variant-numeric: tabular-nums; }
+.apply .phone a:hover { text-decoration: underline; }
+.apply-form {
+  background: var(--wall-2); border: 1px solid var(--line); border-top: 4px solid var(--ember);
+  padding: clamp(22px, 4vw, 52px);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 26px clamp(20px, 3vw, 40px);
+  max-width: 980px;
+}
+.field { display: grid; gap: 8px; align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+.wide { grid-column: 1 / -1; }
+.field > label, .field > legend {
+  font-family: var(--display); font-weight: 800; font-size: 1.08rem; letter-spacing: .12em; text-transform: uppercase;
+  padding: 0; margin-bottom: 0;
+}
+.field > legend { margin-bottom: 8px; }
+.apply-form input[type="text"], .apply-form input[type="tel"], .apply-form select, .apply-form textarea {
+  width: 100%; font: inherit; color: var(--bone); background: var(--wall);
+  border: 1px solid var(--line); border-radius: 0; padding: .7em .8em; min-height: 3.1em;
+}
+.apply-form textarea { resize: vertical; line-height: 1.45; }
+.apply-form input:focus-visible, .apply-form select:focus-visible, .apply-form textarea:focus-visible { outline: 2px solid var(--ember); outline-offset: 0; border-color: var(--ember); }
+.apply-form .bad { border-color: #e2674f; }
+.checks { display: flex; flex-wrap: wrap; gap: 10px; }
+.checks label { position: relative; cursor: pointer; }
+.checks input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.checks span {
+  display: block; border: 1px solid var(--line); background: var(--wall); padding: .55em 1em .5em;
+  font-size: 1.05rem; transition: background .15s, color .15s, border-color .15s;
+}
+.checks input:checked + span { background: var(--ember); border-color: var(--ember); color: #16110b; }
+.checks input:focus-visible + span { outline: 2px solid var(--ember); outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+button.btn { cursor: pointer; border-radius: 0; }
+.hint { color: var(--mute); font-size: 1rem; line-height: 1.45; max-width: 44em; }
+.status { font-size: 1.1rem; color: var(--ember); min-height: 1.5em; }
+.status:empty { display: none; }
+
+footer {
+  background-color: #d9d5cd; background-image: var(--terrazzo, none); background-size: 360px 360px;
+  color: #1b2025; padding: 36px 0 44px; font-size: .98rem; line-height: 1.5;
+}
+footer .wrap { display: grid; grid-template-columns: auto 1fr; gap: 12px 48px; align-items: start; }
+footer .mark { color: #14181c; font-size: 1.5rem; }
+footer .mark span { color: #8a4a17; }
+footer a { color: inherit; font-weight: 500; }
+footer p { max-width: 44em; background: rgba(217,213,205,.88); padding: 2px 6px; margin: -2px -6px; }
+footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
+
+@media (max-width: 920px) {
+  nav.links a:not(.btn) { display: none; }
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero-photo {
+    position: absolute; inset: 58px 0 auto 0; width: 100%; height: clamp(330px, 84vw, 640px); min-height: 0; margin: 0;
+  }
+  header.top { background: var(--wall); padding-bottom: 0; }
+  header.top .wrap { padding-top: 12px; padding-bottom: 12px; }
+  .hero-photo img {
+    object-position: 50% 8%;
+    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 42%);
+    mask-image: linear-gradient(to top, transparent 0, #000 42%);
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+  .hero-copy { padding-top: clamp(340px, calc(74vw + 50px), 620px); }
+  .hero h1 { margin-right: 0; font-size: clamp(3.9rem, 17vw, 7rem); }
+  .origin .wrap, .faq .wrap, .invest .panel, .fit-grid, .clinic, .apply-form { grid-template-columns: 1fr; }
+  .pillar-list li { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  footer .wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  body { font-size: 1.1rem; }
+  .steps { grid-template-columns: 1fr; }
+  .btn { font-size: 1.08rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Prairie Iron Coaching, home">Prairie <span>Iron</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#work">The work</a>
+      <a href="#process">Process</a>
+      <a href="#investment">Investment</a>
+      <a href="#faq">Questions</a>
+      <a class="btn" href="#apply">Apply</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="label">Private 1:1 coaching</p>
+      <h1>Get strong. <em>The rest follows.</em></h1>
+      <p class="lede">Prairie Iron is one-on-one coaching for people who want a different life and are ready to train for it. Strength, nutrition, and mindset, built around you and coached in person.</p>
+      <div class="cta-row">
+        <a class="btn" href="#apply">Apply for coaching</a>
+        <a class="btn ghost" href="#process">How it works</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="img/coach.webp" width="900" height="1282" alt="The Prairie Iron coach after a training session, standing in a dark gym washroom lit by a side window.">
+    </div>
+  </div>
+  <div class="where">
+    <div class="wrap">
+      <span><b>Oak Park</b> and <b>River Forest</b>, Illinois</span>
+      <span>In person</span>
+      <span>Clinical care</span>
+      <span>One client at a time</span>
+      <span>By application</span>
+    </div>
+  </div>
+</div>
+
+<section class="origin" aria-labelledby="origin-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">The name</p>
+      <h2 id="origin-h">Built plain and strong</h2>
+    </div>
+    <div class="body">
+      <blockquote>Oak Park is where the Prairie School began. Honest materials, strong lines, and nothing added for show. The coaching here is built the same way.</blockquote>
+      <p>Most people come to a trainer wanting to change how they look. That happens here. What surprises them is what changes first: <strong>they sleep better, they stop negotiating with themselves, and they start keeping their own promises.</strong></p>
+      <p>The barbell is honest. It weighs what it weighs, and it shows you exactly where you are today. Learning to meet that, week after week, changes how you handle everything outside the gym as well.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pillars" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">The work</p>
+      <h2 id="work-h">Five things, coached as one</h2>
+      <p class="lede">Training without the other four stalls. Your plan covers all five, and each one is adjusted as the others change.</p>
+    </div>
+    <ul class="pillar-list">
+      <li>
+        <h3>Strength training</h3>
+        <p>Barbell, dumbbell, and bodyweight work, coached rep by rep. Every session is planned, logged, and built on the one before it, so you always know what you are trying to beat.</p>
+      </li>
+      <li>
+        <h3>Nutrition</h3>
+        <p>A way of eating that survives work travel, family dinners, and a night out on Lake Street. Clear protein and calorie targets, real food, and no list of banned meals.</p>
+      </li>
+      <li>
+        <h3>Body recomposition</h3>
+        <p>Lose fat and build muscle on the same plan. We track body weight, tape measurements, photos, and the weight on the bar, so progress is measured and the plan changes when the numbers say it should.</p>
+      </li>
+      <li>
+        <h3>Mindset and mental health</h3>
+        <p>Sleep, stress, self-talk, and the habits that hold a hard week together. Training becomes daily practice at doing difficult things on purpose. Coaching works alongside therapy and medical care and never replaces them.</p>
+      </li>
+      <li>
+        <h3>Supplementation</h3>
+        <p>A short list with strong evidence behind it, such as creatine and protein, and nothing you do not need. Anything new gets checked against your medications and your lab work first.</p>
+      </li>
+    </ul>
+    <div class="clinic">
+      <div class="head">
+        <p class="label">Beyond the gym</p>
+        <h3>Clinical care</h3>
+      </div>
+      <div class="text">
+        <p>Prairie Iron offers clinical care for health and wellness. Lab work shows what is going on under the surface, and hormone replacement protocols are available when your results and history call for them.</p>
+        <p>Your training, nutrition, and clinical care are planned together, so each one supports the others.</p>
+        <ul>
+          <li>Health and wellness</li>
+          <li>Labs</li>
+          <li>Hormone replacement protocols</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" aria-labelledby="process-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">Process</p>
+      <h2 id="process-h">From first note to first session</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Apply</h3>
+        <p>Fill in the short form below with where you are now and what you want to change.</p>
+      </li>
+      <li>
+        <h3>Talk</h3>
+        <p>We have a straight conversation about your goals, your history, and whether this is the right fit for both of us.</p>
+      </li>
+      <li>
+        <h3>Assess</h3>
+        <p>Movement, baseline strength, past injuries, eating habits, sleep, and stress, with lab work when it is useful. This is the starting line.</p>
+      </li>
+      <li>
+        <h3>Plan</h3>
+        <p>You get a training program, nutrition targets, and a small set of daily habits written for your life.</p>
+      </li>
+      <li>
+        <h3>Train</h3>
+        <p>In-person sessions every week, contact between sessions, and a plan that is adjusted as you progress.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="fit" aria-labelledby="fit-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">Fit</p>
+      <h2 id="fit-h">Who this is for</h2>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-col">
+        <h3>A good fit</h3>
+        <ul>
+          <li>You have tried apps, classes, and programs, and you keep ending up back where you started.</li>
+          <li>You want a coach's full attention for the whole session, every session.</li>
+          <li>You are willing to be coached on food, sleep, and mindset as well as lifting.</li>
+          <li>You are thinking in months and years.</li>
+        </ul>
+      </div>
+      <div class="fit-col no">
+        <h3>Look elsewhere</h3>
+        <ul>
+          <li>You want a quick fix before an event next month.</li>
+          <li>You are shopping for the lowest price.</li>
+          <li>You want group classes or a workout to follow on your own.</li>
+          <li>You want someone to count reps and leave the rest alone.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="invest" id="investment" aria-labelledby="invest-h">
+  <div class="wrap">
+    <div class="panel">
+      <div class="text">
+        <p class="label">Investment</p>
+        <h2 id="invest-h">Priced for full attention</h2>
+        <p>This is premium coaching, and it costs more than a gym membership or a class pack. The client list is kept short on purpose, so the planning, the sessions, and the support between them all get proper time.</p>
+        <p>Rates depend on how often we train and are covered in the first conversation, before you commit to anything.</p>
+      </div>
+      <div class="side">
+        <p>If the price is the first question, this probably is not the right coaching for you. If the result is the first question, apply.</p>
+        <a class="btn" href="#apply">Apply for coaching</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">Questions</p>
+      <h2 id="faq-h">Before you apply</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Where do sessions take place?</summary>
+        <p>In person, in the Oak Park and River Forest area. You get the exact location when we set up your first conversation.</p>
+      </details>
+      <details>
+        <summary>I have not trained in years. Is that a problem?</summary>
+        <p>No. Your plan starts from your assessment, wherever that puts you. Beginners often progress fastest because every session teaches something new.</p>
+      </details>
+      <details>
+        <summary>Is the mindset work therapy?</summary>
+        <p>No. It is coaching on habits, stress, sleep, and self-talk as they affect your training and your days. If you work with a therapist or a doctor, coaching fits alongside that care.</p>
+      </details>
+      <details>
+        <summary>Can I get labs and hormone replacement here?</summary>
+        <p>Yes. Clinical care at Prairie Iron covers health and wellness, labs, and hormone replacement protocols. Whether a protocol is right for you is a clinical decision, based on your labs and your history.</p>
+      </details>
+      <details>
+        <summary>Do I have to buy supplements?</summary>
+        <p>No. Most of the result comes from training, food, and sleep. If a supplement is worth adding, you will hear why, and you can buy it wherever you like.</p>
+      </details>
+      <details>
+        <summary>How long until I see a change?</summary>
+        <p>Strength and energy usually move first. Visible changes in body composition take months of consistent work, which is why this is built as a long-term coaching relationship.</p>
+      </details>
+      <details>
+        <summary>I have an injury or a medical condition. Can I still apply?</summary>
+        <p>Yes. We go through it in your first conversation. Training is planned around it, and you may be asked to get clearance from your doctor before we start.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="apply" id="apply" aria-labelledby="apply-h">
+  <div class="wrap">
+    <div class="apply-head">
+      <p class="label">Apply</p>
+      <h2 id="apply-h">Start with <em>one honest message.</em></h2>
+      <p class="lede">Tell us where you are and what you want to change. You will get a personal reply by call or text.</p>
+      <p class="phone">Or call or text <a href="tel:+17086649771">708-664-9771</a></p>
+    </div>
+    <form class="apply-form" id="apply-form" novalidate>
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="f-phone">Your phone number</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+      </div>
+      <div class="field">
+        <label for="f-town">Where you live</label>
+        <select id="f-town" name="town">
+          <option>Oak Park</option>
+          <option>River Forest</option>
+          <option>Forest Park</option>
+          <option>Somewhere else nearby</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-exp">Training experience</label>
+        <select id="f-exp" name="experience">
+          <option>New to strength training</option>
+          <option>Coming back after time away</option>
+          <option>Training now, and stuck</option>
+          <option>Training now, and want more</option>
+        </select>
+      </div>
+      <fieldset class="field wide">
+        <legend>What you want help with</legend>
+        <div class="checks">
+          <label><input type="checkbox" id="f-i1" name="interest" value="Strength training"><span>Strength training</span></label>
+          <label><input type="checkbox" id="f-i2" name="interest" value="Nutrition"><span>Nutrition</span></label>
+          <label><input type="checkbox" id="f-i3" name="interest" value="Body recomposition"><span>Body recomposition</span></label>
+          <label><input type="checkbox" id="f-i4" name="interest" value="Mindset"><span>Mindset</span></label>
+          <label><input type="checkbox" id="f-i5" name="interest" value="Supplementation"><span>Supplementation</span></label>
+          <label><input type="checkbox" id="f-i6" name="interest" value="Labs and hormone health"><span>Labs and hormone health</span></label>
+        </div>
+      </fieldset>
+      <div class="field wide">
+        <label for="f-goal">What do you want to change, and what has been in the way?</label>
+        <textarea id="f-goal" name="goal" rows="5" required></textarea>
+        <p class="hint">Leave medical details out of this form. We cover your health history privately, in person.</p>
+      </div>
+      <fieldset class="field">
+        <legend>Best way to reach you</legend>
+        <div class="checks">
+          <label><input type="radio" id="f-c1" name="reach" value="Text" checked><span>Text</span></label>
+          <label><input type="radio" id="f-c2" name="reach" value="Call"><span>Call</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="f-time">Best time to reach you</label>
+        <select id="f-time" name="time">
+          <option>Any time</option>
+          <option>Mornings</option>
+          <option>Afternoons</option>
+          <option>Evenings</option>
+        </select>
+      </div>
+      <div class="field wide actions">
+        <button class="btn" type="submit">Text my application</button>
+        <button class="btn ghost" type="button" id="copy-btn">Copy it instead</button>
+      </div>
+      <p class="hint wide">The first button opens your messages app with your application written out and addressed to 708-664-9771. Nothing is sent until you press send. On a computer, copy it and text it from your phone.</p>
+      <p class="status wide" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top">Prairie <span>Iron</span></a>
+    <p>Prairie Iron Coaching. Private 1:1 strength, nutrition, and mindset coaching in Oak Park and River Forest, Illinois. Call or text <a href="tel:+17086649771">708-664-9771</a>.</p>
+    <div class="fine">
+      <p>Coaching is education and training support. It is not medical care, dietetic treatment, or psychotherapy. Clinical care, including labs and hormone replacement protocols, is provided by a licensed clinician. Talk to your doctor before starting a new training, nutrition, or supplement plan.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Application form: writes the answers into a text message addressed to the coach.
+(function () {
+  var form = document.getElementById('apply-form');
+  if (!form) return;
+  var status = document.getElementById('form-status');
+  var NUMBER = '+17086649771';
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function build() {
+    var ok = true, first = null;
+    ['f-name', 'f-phone', 'f-goal'].forEach(function (id) {
+      var el = document.getElementById(id), empty = !el.value.trim();
+      el.classList.toggle('bad', empty);
+      if (empty) { ok = false; first = first || el; }
+    });
+    if (!ok) {
+      status.textContent = 'Please add your name, your phone number, and what you want to change.';
+      first.focus();
+      return null;
+    }
+    var wants = Array.prototype.map.call(form.querySelectorAll('input[name="interest"]:checked'), function (c) { return c.value; });
+    var reach = form.querySelector('input[name="reach"]:checked').value;
+    return [
+      'Coaching application',
+      'Name: ' + val('f-name'),
+      'Phone: ' + val('f-phone'),
+      'Town: ' + val('f-town'),
+      'Experience: ' + val('f-exp'),
+      'Wants help with: ' + (wants.length ? wants.join(', ') : 'Not sure yet'),
+      'Goal: ' + val('f-goal'),
+      'Reach me by: ' + reach + ' (' + val('f-time').toLowerCase() + ')'
+    ].join('\n');
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = build();
+    if (!msg) return;
+    status.textContent = 'Opening your messages app. If nothing opens, use "Copy it instead" and text it to 708-664-9771.';
+    window.location.href = 'sms:' + NUMBER + '?&body=' + encodeURIComponent(msg);
+  });
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    var msg = build();
+    if (!msg) return;
+    function done() { status.textContent = 'Copied. Text it to 708-664-9771.'; }
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = msg; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); }
+      catch (err) { status.textContent = 'Copying is blocked in this browser. Call or text 708-664-9771.'; }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done, fallback);
+    else fallback();
+  });
+})();
+
+// Draws the speckled floor once and uses it as a repeating background.
+(function () {
+  var s = 360, c = document.createElement('canvas');
+  c.width = c.height = s;
+  var g = c.getContext('2d');
+  if (!g) return;
+  var seed = 7;
+  function r() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  g.fillStyle = '#d9d5cd'; g.fillRect(0, 0, s, s);
+  var tones = ['#14181c', '#14181c', '#2c363e', '#4a4f52', '#f6f3ee', '#8f8a82', '#a85f24'];
+  for (var i = 0; i < 2600; i++) {
+    var x = r() * s, y = r() * s, w = .6 + r() * 2.4, h = .6 + r() * 2.2;
+    g.fillStyle = tones[Math.floor(r() * (i % 40 === 0 ? 7 : 6))];
+    g.globalAlpha = .55 + r() * .45;
+    [0, s, -s].forEach(function (dx) { [0, s, -s].forEach(function (dy) {
+      g.beginPath(); g.ellipse(x + dx, y + dy, w, h, r() * 3.14, 0, 6.2832); g.fill();
+    }); });
+  }
+  document.documentElement.style.setProperty('--terrazzo', 'url(' + c.toDataURL('image/png') + ')');
+})();
+</script>
+</body>
+</html>
