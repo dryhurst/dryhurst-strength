@@ -834,6 +834,16 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
   });
 })();
 
+// Counts WhatsApp and phone taps as contact events for Plausible and Google.
+document.addEventListener('click', function (e) {
+  var link = e.target.closest ? e.target.closest('a[href^="https://wa.me"], a[href^="tel:"]') : null;
+  if (!link) return;
+  var method = link.href.indexOf('wa.me') > -1 ? 'whatsapp' : 'call';
+  window.plausible(method === 'whatsapp' ? 'WhatsApp click' : 'Call click');
+  if (window.gtag) window.gtag('event', 'contact', { method: method });
+});
+</script>
+<script>
 // Draws the speckled floor once and uses it as a repeating background.
 (function () {
   var s = 360, c = document.createElement('canvas');
