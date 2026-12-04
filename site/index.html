@@ -8,6 +8,9 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<!-- Plausible Analytics -->
+<script defer data-domain="dryhurststrength.com" src="https://plausible.io/js/script.outbound-links.tagged-events.js"></script>
+<script>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dryhurst Strength</title>
@@ -750,6 +753,10 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 
   if (/[?&]sent=1/.test(location.search)) {
     status.textContent = 'Thank you. Your application is in, and you will hear back personally.';
+    // Counts a completed application in Plausible and in Google Analytics.
+    window.plausible('Application sent');
+    if (window.gtag) window.gtag('event', 'generate_lead', { form_name: 'coaching_application' });
+    if (history.replaceState) history.replaceState(null, '', location.pathname + '#apply');
   }
 
   // Shrinks each photo in the browser so three of them fit in one email.
