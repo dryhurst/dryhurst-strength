@@ -316,12 +316,13 @@ details p { color: var(--mute); padding: 0 0 24px; max-width: 36em; }
 }
 .field { display: grid; gap: 8px; align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
 .wide { grid-column: 1 / -1; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(12px, 3vw, 40px); }
 .field > label, .field > legend {
   font-family: var(--display); font-weight: 800; font-size: 1.08rem; letter-spacing: .12em; text-transform: uppercase;
   padding: 0; margin-bottom: 0;
 }
 .field > legend { margin-bottom: 8px; }
-.apply-form input[type="text"], .apply-form input[type="tel"], .apply-form input[type="email"], .apply-form select, .apply-form textarea {
+.apply-form input[type="text"], .apply-form input[type="tel"], .apply-form input[type="email"], .apply-form input[type="number"], .apply-form select, .apply-form textarea {
   width: 100%; font: inherit; color: var(--bone); background: var(--wall);
   border: 1px solid var(--line); border-radius: 0; padding: .7em .8em; min-height: 3.1em;
 }
@@ -662,6 +663,25 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
           <option>Forest Park</option>
           <option>Somewhere else nearby</option>
         </select>
+      </div>
+      <div class="trio wide">
+        <div class="field">
+          <label for="f-age">Age</label>
+          <input id="f-age" name="Age" type="number" inputmode="numeric" min="18" max="100" step="1">
+        </div>
+        <div class="field">
+          <label for="f-weight">Weight (lb)</label>
+          <input id="f-weight" name="Weight (lb)" type="number" inputmode="decimal" min="50" max="700" step="1">
+        </div>
+        <div class="field">
+          <label for="f-sex">Sex</label>
+          <select id="f-sex" name="Sex">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
       </div>
       <div class="field wide">
         <label for="f-exp">Training experience</label>
