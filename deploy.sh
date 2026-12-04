@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Commits everything and publishes to GitHub Pages (served from main).
+# Commits everything, pushes to GitHub, and publishes the site folder to Netlify (dryhurststrength.com).
 set -euo pipefail
 cd "$(dirname "$0")"
 git add -A
-git commit -q -m "${1:-Update site}"
+git commit -q -m "${1:-Update site}" || true
 git push -q
-echo "Pushed. GitHub Pages usually updates within a minute."
+netlify deploy --prod --dir site
