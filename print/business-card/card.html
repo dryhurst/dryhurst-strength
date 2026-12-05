@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DRYHURST STRENGTH business card</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Vistaprint standard card: 3.5 x 2 in trim, 3.61 x 2.11 in with bleed. Keep text 0.18 in from the page edge. */
+@page { size: 3.61in 2.11in; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --wall: #12161a; --bone: #f1ece4; --mute: #9aa3ab; --ember: #d4853f; --display: "Big Shoulders Display", sans-serif; --serif: "Newsreader", serif; }
+html, body { background: var(--wall); }
+.card { width: 3.61in; height: 2.11in; position: relative; overflow: hidden; background: var(--wall); color: var(--bone); page-break-after: always; break-after: page; }
+.card:last-child { page-break-after: auto; break-after: auto; }
+.safe { position: absolute; inset: 0.2in 0.24in; }
+
+/* Front */
+.front { background: radial-gradient(ellipse at 78% 30%, #222a31 0%, #12161a 62%); }
+.front .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 0.15in; background: var(--ember); }
+.front .safe { left: 0.36in; display: flex; flex-direction: column; justify-content: space-between; }
+.label { font-family: var(--display); font-weight: 600; font-size: 6.4pt; letter-spacing: .26em; text-transform: uppercase; color: var(--ember); }
+.mark { font-family: var(--display); font-weight: 900; font-size: 37pt; line-height: .86; letter-spacing: .01em; text-transform: uppercase; }
+.mark span { display: block; color: var(--ember); }
+.front .foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.front .foot p { font-family: var(--display); font-weight: 600; font-size: 6.4pt; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.dumbbell { position: absolute; right: -0.26in; top: 0.02in; width: 1.55in; height: 1.55in; opacity: .16; }
+
+/* Back */
+.back .safe { display: grid; grid-template-columns: 1fr auto; column-gap: 0.16in; }
+.back .left { display: flex; flex-direction: column; justify-content: space-between; }
+.tag { font-family: var(--display); font-weight: 900; font-size: 19.5pt; line-height: .9; text-transform: uppercase; }
+.tag em { display: block; font-style: normal; color: var(--ember); }
+.rule { width: 0.42in; height: 1.5pt; background: var(--ember); margin: 0.07in 0 0.06in; }
+.info { display: grid; gap: 2.2pt; }
+.info .phone { font-family: var(--display); font-weight: 800; font-size: 15pt; letter-spacing: .04em; line-height: 1; }
+.info .how { font-family: var(--display); font-weight: 600; font-size: 5.8pt; letter-spacing: .24em; text-transform: uppercase; color: var(--ember); }
+.info .web { font-family: var(--display); font-weight: 800; font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; margin-top: 3pt; }
+.info .area { font-family: var(--serif); font-style: italic; font-size: 7.2pt; color: var(--mute); }
+.right { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3.5pt; }
+.qr { width: 0.78in; height: 0.78in; background: var(--bone); padding: 0.045in; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.right p { font-family: var(--display); font-weight: 600; font-size: 5.4pt; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+</style>
+</head>
+<body>
+<section class="card front">
+  <div class="bar"></div>
+  <svg class="dumbbell" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-35 32 32)" fill="#d4853f"><rect x="18" y="28.5" width="28" height="7"/><rect x="12" y="15" width="9" height="34" rx="2.5"/><rect x="43" y="15" width="9" height="34" rx="2.5"/><rect x="4" y="22" width="6.5" height="20" rx="2"/><rect x="53.5" y="22" width="6.5" height="20" rx="2"/></g></svg>
+  <div class="safe">
+    <p class="label">Premium 1:1 personal training</p>
+    <h1 class="mark">DRYHURST <span>STRENGTH</span></h1>
+    <div class="foot"><p>Oak Park and River Forest, Illinois</p></div>
+  </div>
+</section>
+<section class="card back">
+  <div class="safe">
+    <div class="left">
+      <div>
+        <p class="tag">Get strong. <em>The rest follows.</em></p>
+      </div>
+      <div class="info">
+        <p class="how">Call, text, or WhatsApp</p>
+        <p class="phone">708-664-9771</p>
+        <p class="web">dryhurststrength.com</p>
+        <p class="area">Strength, nutrition, and mindset. By application.</p>
+      </div>
+    </div>
+    <div class="right">
+      <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="#f1ece4" d="M0 0h29v29H0z"/><path stroke="#12161a" d="M0 0.5h7m4 0h2m1 0h1m4 0h1m2 0h7M0 1.5h1m5 0h1m1 0h4m1 0h1m3 0h4m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h2m4 0h1m2 0h2m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h4m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m5 0h1m1 0h4m1 0h1m2 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 7.5h1m4 0h1m1 0h1m2 0h1M0 8.5h1m1 0h1m1 0h1m1 0h1m2 0h3m4 0h5m3 0h1m2 0h1M1 9.5h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m2 0h1M0 10.5h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h4m3 0h2m1 0h1m1 0h3M0 11.5h1m3 0h2m1 0h2m2 0h4m1 0h2m1 0h2m2 0h2m2 0h1M3 12.5h2m1 0h2m1 0h2m3 0h2m1 0h1m2 0h3m2 0h1m1 0h2M0 13.5h6m2 0h3m3 0h2m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1M0 14.5h1m3 0h1m1 0h2m1 0h2m1 0h2m3 0h2m1 0h1m1 0h4m1 0h2M4 15.5h2m1 0h1m2 0h2m3 0h1m1 0h2m2 0h5m1 0h1M0 16.5h1m2 0h1m1 0h3m1 0h1m2 0h1m3 0h2m3 0h3m1 0h1m1 0h2M1 17.5h1m1 0h3m1 0h3m3 0h1m1 0h2m3 0h1m1 0h1m2 0h2m1 0h1M0 18.5h1m3 0h1m1 0h1m3 0h1m1 0h1m1 0h4m2 0h1m1 0h1m4 0h2M1 19.5h3m5 0h2m1 0h3m1 0h5m1 0h2m1 0h1m1 0h1M0 20.5h1m1 0h1m3 0h7m1 0h2m1 0h1m2 0h5M8 21.5h2m1 0h1m2 0h2m4 0h1m3 0h1m1 0h3M0 22.5h7m2 0h3m1 0h1m5 0h2m1 0h1m1 0h2m1 0h2M0 23.5h1m5 0h1m3 0h1m4 0h1m1 0h2m1 0h1m3 0h2M0 24.5h1m1 0h3m1 0h1m1 0h1m2 0h1m4 0h3m1 0h5m2 0h1M0 25.5h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h2m3 0h1m3 0h1m1 0h1M0 26.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2m1 0h3m2 0h1M0 27.5h1m5 0h1m2 0h1m2 0h1m3 0h3m1 0h1m2 0h1m3 0h1M0 28.5h7m1 0h1m1 0h1m4 0h2m1 0h3m1 0h3m2 0h2"/></svg>
+</div>
+      <p>Scan to apply</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>
