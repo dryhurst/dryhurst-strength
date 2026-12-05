@@ -405,11 +405,21 @@ section { padding: clamp(72px, 10vw, 136px) 0; }
 
 /* Investment: the speckled floor */
 .invest {
-  position: relative; background-color: #d9d5cd; background-image: var(--terrazzo, none);
-  background-size: 360px 360px; color: #14181c;
+  position: relative; isolation: isolate; color: #14181c;
+  background: #12161a url(img/gym.webp) center 40% / cover no-repeat;
+  padding-block: clamp(90px, 14vw, 200px);
+}
+/* Vignette: clear in the middle, dark at the edges. */
+.invest::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(12,15,18,.15) 0%, rgba(12,15,18,.55) 55%, rgba(12,15,18,.94) 100%),
+    linear-gradient(to bottom, #12161a 0%, rgba(18,22,26,0) 16%, rgba(18,22,26,0) 84%, #12161a 100%);
 }
 .invest .panel {
-  background: var(--wall); color: var(--bone);
+  background: rgba(18,22,26,.84); color: var(--bone);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.08);
   padding: clamp(32px, 6vw, 80px);
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 72px); align-items: end;
   box-shadow: 0 30px 60px -30px rgba(0,0,0,.6);
