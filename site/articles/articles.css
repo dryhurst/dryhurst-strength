@@ -1,0 +1,82 @@
+/* Article pages: the same dark room as the home page, set for long reading. */
+:root {
+  color-scheme: dark;
+  --wall: #12161a;
+  --wall-2: #1a2026;
+  --line: #2c363e;
+  --bone: #eee9e1;
+  --mute: #9ba6ac;
+  --ember: #d4853f;
+  --display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue Condensed", Impact, sans-serif;
+  --body: "Newsreader", Georgia, "Times New Roman", serif;
+  --gutter: clamp(20px, 5vw, 72px);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--wall); color: var(--bone);
+  font-family: var(--body); font-size: 1.25rem; line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ember); }
+a:hover { color: var(--bone); }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+.topbar { background: #0b0e11; border-bottom: 1px solid var(--line); }
+.topbar .wrap {
+  display: flex; justify-content: flex-end; padding-top: 8px; padding-bottom: 7px;
+  font-family: var(--display); font-weight: 800; font-size: .98rem; letter-spacing: .16em; text-transform: uppercase;
+}
+.topbar a { text-decoration: none; font-variant-numeric: tabular-nums; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 20px; padding-bottom: 20px; }
+header.top { border-bottom: 1px solid var(--line); }
+.mark {
+  font-family: var(--display); font-weight: 900; font-size: 1.7rem; letter-spacing: .14em;
+  text-transform: uppercase; text-decoration: none; color: var(--bone);
+}
+.mark span { color: var(--ember); }
+.btn {
+  display: inline-block; font-family: var(--display); font-weight: 800; font-size: 1.1rem; letter-spacing: .1em;
+  text-transform: uppercase; text-decoration: none; padding: .7em 1.3em .62em;
+  border: 2px solid var(--ember); background: var(--ember); color: #16110b;
+}
+.btn:hover { background: transparent; color: var(--ember); }
+.label {
+  font-family: var(--display); font-weight: 600; font-size: .95rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--ember); margin: 0;
+}
+h1, h2, h3 {
+  font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .95;
+  letter-spacing: .005em; margin: 0; text-wrap: balance;
+}
+article { max-width: 46rem; margin: 0 auto; padding: clamp(48px, 8vw, 104px) var(--gutter) clamp(56px, 8vw, 96px); }
+article header { display: grid; gap: 22px; margin-bottom: clamp(32px, 5vw, 56px); }
+article h1 { font-size: clamp(2.9rem, 8vw, 5.4rem); line-height: .9; }
+article .standfirst { font-size: 1.45rem; line-height: 1.4; color: var(--bone); font-style: italic; margin: 0; }
+article .meta { font-family: var(--display); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .95rem; color: var(--mute); margin: 0; }
+article h2 { font-size: clamp(2rem, 4.6vw, 2.9rem); margin: 2.2em 0 .55em; }
+article h3 { font-size: 1.55rem; font-weight: 800; letter-spacing: .03em; margin: 1.7em 0 .4em; }
+article p { margin: 0 0 1.1em; color: #d5d2cb; }
+article ul, article ol { margin: 0 0 1.2em; padding-left: 1.2em; color: #d5d2cb; display: grid; gap: .5em; }
+article li::marker { color: var(--ember); }
+article strong { color: var(--bone); font-weight: 500; }
+.note { border-left: 4px solid var(--ember); background: var(--wall-2); padding: 22px 26px; margin: 2em 0; }
+.note p:last-child { margin-bottom: 0; }
+.cta { border-top: 1px solid var(--line); margin-top: 3em; padding-top: 2.2em; display: grid; gap: 18px; justify-items: start; }
+.cta h2 { margin: 0; }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.list li { border-bottom: 1px solid var(--line); padding: 28px 0; display: grid; gap: 10px; }
+.list a { text-decoration: none; color: var(--bone); }
+.list a:hover h2 { color: var(--ember); }
+.list h2 { margin: 0; font-size: clamp(1.9rem, 4.4vw, 2.8rem); }
+.list p { margin: 0; color: var(--mute); }
+footer { background: #d9d5cd; color: #1b2025; padding: 32px 0 40px; font-size: 1rem; line-height: 1.5; }
+footer .wrap { display: grid; gap: 10px; }
+footer .mark { color: #14181c; font-size: 1.4rem; }
+footer .mark span { color: #8a4a17; }
+footer a { color: inherit; font-weight: 500; }
+footer p { margin: 0; max-width: 46em; }
+@media (max-width: 480px) {
+  body { font-size: 1.14rem; }
+  .mark { font-size: 1.3rem; letter-spacing: .1em; }
+  .topbar .wrap { justify-content: flex-start; }
+}
