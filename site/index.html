@@ -451,7 +451,7 @@ details p { color: var(--mute); padding: 0 0 24px; max-width: 36em; }
 }
 .field { display: grid; gap: 8px; align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
 .wide { grid-column: 1 / -1; }
-.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(12px, 3vw, 40px); }
+.trio { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px clamp(12px, 3vw, 40px); }
 .field > label, .field > legend {
   font-family: var(--display); font-weight: 800; font-size: 1.08rem; letter-spacing: .12em; text-transform: uppercase;
   padding: 0; margin-bottom: 0;
@@ -542,6 +542,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
   .topbar span { display: none; }
   .hero .tagline { margin-right: 0; font-size: clamp(3.9rem, 17vw, 7rem); }
   .origin .wrap, .faq .wrap, .invest .panel, .fit-grid, .clinic, .apply-form { grid-template-columns: 1fr; }
+  .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo .ph-name { font-size: 1.2rem; }
   .photo { padding: 8px; }
   .pillar-list li { grid-template-columns: 1fr; }
@@ -827,6 +828,10 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
         <div class="field">
           <label for="f-age">Age</label>
           <input id="f-age" name="Age" type="number" inputmode="numeric" min="18" max="100" step="1">
+        </div>
+        <div class="field">
+          <label for="f-height">Height</label>
+          <input id="f-height" name="Height" type="text" placeholder="5 ft 10 in" autocomplete="off">
         </div>
         <div class="field">
           <label for="f-weight">Weight</label>
