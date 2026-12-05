@@ -482,6 +482,23 @@ button.btn:disabled { opacity: .7; cursor: default; }
 .photo.has { border-style: solid; border-color: var(--ember); }
 .photo.has::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,14,17,.85), transparent 55%); }
 .photo.has span { position: relative; }
+.hq { border: 1px solid var(--line); background: var(--wall); }
+.hq > summary { padding: 18px 52px 16px 20px; font-size: 1.35rem; }
+.hq > summary::after { right: 18px; top: 10px; }
+.hq-body { padding: 4px 20px 22px; display: grid; gap: 20px; }
+.hq-body .hint { padding: 0; }
+.consent { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; cursor: pointer; font-size: 1.05rem; line-height: 1.45; }
+.consent input { width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--ember); }
+#hq-fields { display: grid; gap: 26px; }
+#hq-fields[hidden] { display: none; }
+.hq-group { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.hq-group > legend { font-family: var(--display); font-weight: 800; font-size: 1.25rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ember); padding: 0; margin-bottom: 4px; }
+.hq-group > p { color: var(--mute); font-size: 1rem; margin: 0; }
+.hq-row { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 8px 18px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.hq-row label { font-size: 1.05rem; line-height: 1.4; }
+.hq-row.text { grid-template-columns: 1fr; }
+.apply-form .hq-row select, .apply-form .hq-row textarea { min-height: 2.7em; padding: .5em .7em; background: var(--wall-2); }
+@media (max-width: 600px) { .hq-row { grid-template-columns: 1fr; } }
 .hint { color: var(--mute); font-size: 1rem; line-height: 1.45; max-width: 44em; }
 .status { font-size: 1.1rem; color: var(--ember); min-height: 1.5em; }
 .status:empty { display: none; }
@@ -833,7 +850,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
       <div class="field wide">
         <label for="f-goal">What do you want to change, and what has been in the way?</label>
         <textarea id="f-goal" name="Goal" rows="5" required></textarea>
-        <p class="hint">Leave medical details out of this form. We cover your health history privately, in person.</p>
+        <p class="hint">Keep medical details out of this box. If you want to share them, use the optional hormone health questionnaire further down.</p>
       </div>
       <fieldset class="field wide">
         <legend>Your starting photos</legend>
@@ -844,6 +861,15 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
           <label class="photo" for="f-p3"><input type="file" id="f-p3" name="Back photo" accept="image/*"><span class="ph-name">Back</span><span class="ph-act">Add photo</span></label>
         </div>
       </fieldset>
+      <details class="hq wide" id="hq">
+        <summary>Optional: hormone health questionnaire</summary>
+        <div class="hq-body">
+          <p class="hint">For anyone interested in clinical care recommendations, including testosterone replacement (TRT) and hormone replacement. It takes about three minutes. Skip any question you would rather not answer. This is a screening questionnaire, not a diagnosis.</p>
+          <label class="consent"><input type="checkbox" id="hq-consent"><span>I choose to share this health information with DRYHURST STRENGTH. I understand it is used to prepare clinical care recommendations, and that any treatment decision is made with a licensed clinician.</span></label>
+          <div id="hq-fields"></div>
+          <p class="hint">If you are in crisis or thinking about harming yourself, call or text 988 now. This form is not monitored for emergencies.</p>
+        </div>
+      </details>
       <fieldset class="field">
         <legend>Best way to reach you</legend>
         <div class="checks">
@@ -957,6 +983,75 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
     });
   });
 
+  // Optional hormone health questionnaire. Built here so the questions live in one list.
+  var FREQ = ['Never', 'Sometimes', 'Often'];
+  var YN = ['No', 'Yes', 'Not sure'];
+  var HQ = [
+    { title: 'Energy, body, and performance', note: 'Over the last three months, how often have you noticed each of these?', items: [
+      ['Low energy or fatigue on most days', FREQ],
+      ['Loss of strength or endurance', FREQ],
+      ['Harder to build or keep muscle', FREQ],
+      ['Gaining fat, especially around the middle', FREQ],
+      ['Slow recovery after training', FREQ],
+      ['Poor sleep, or waking up unrefreshed', FREQ],
+      ['Afternoon or evening energy crashes', FREQ]
+    ] },
+    { title: 'Mood and mental health', note: 'Over the last three months, how often have you noticed each of these?', items: [
+      ['Low mood or feeling down', FREQ],
+      ['Little interest or pleasure in things you used to enjoy', FREQ],
+      ['Feeling anxious or on edge', FREQ],
+      ['Irritability or a short temper', FREQ],
+      ['Brain fog, poor focus, or memory lapses', FREQ],
+      ['Low motivation or drive', FREQ],
+      ['Ever diagnosed with or treated for depression, anxiety, or another mental health condition', ['No', 'Yes', 'Prefer not to say']],
+      ['Currently working with a therapist or psychiatrist', ['No', 'Yes', 'Prefer not to say']]
+    ] },
+    { title: 'Sexual health', note: 'Answer the ones that apply to you.', items: [
+      ['Lower sex drive than you used to have', FREQ],
+      ['Men: weaker or fewer erections, including morning erections', FREQ],
+      ['Women: vaginal dryness or discomfort', FREQ]
+    ] },
+    { title: 'For women', note: 'Skip this section if it does not apply.', items: [
+      ['Hot flashes or night sweats', FREQ],
+      ['Your periods', ['Regular', 'Irregular', 'Stopped', 'Not applicable']]
+    ] },
+    { title: 'Health history', note: 'These help a clinician judge whether hormone therapy would be safe to consider.', items: [
+      ['Ever used testosterone, hormone replacement, or anabolic steroids', YN],
+      ['Currently on TRT or hormone replacement', YN],
+      ['Prostate, breast, or other hormone-sensitive cancer, in you or a close relative', YN],
+      ['Blood clots, stroke, or a clotting disorder', YN],
+      ['Heart disease or high blood pressure', YN],
+      ['Sleep apnea, diagnosed or suspected (loud snoring, pauses in breathing)', YN],
+      ['Diabetes or a thyroid condition', YN],
+      ['Trying to conceive, pregnant, or planning to have children', YN],
+      ['Bloodwork done in the last 12 months', YN],
+      ['Current medications and supplements', 'text'],
+      ['Anything else a clinician should know', 'text']
+    ] }
+  ];
+  var hqFields = document.getElementById('hq-fields');
+  var hqConsent = document.getElementById('hq-consent');
+  (function () {
+    var n = 0, out = '';
+    HQ.forEach(function (g) {
+      out += '<fieldset class="hq-group"><legend>' + g.title + '</legend><p>' + g.note + '</p>';
+      g.items.forEach(function (it) {
+        n++;
+        var id = 'hq-' + n, name = 'HQ ' + (n < 10 ? '0' + n : n) + ' ' + it[0];
+        if (it[1] === 'text') {
+          out += '<div class="hq-row text"><label for="' + id + '">' + it[0] + '</label><textarea id="' + id + '" name="' + name + '" rows="2"></textarea></div>';
+        } else {
+          out += '<div class="hq-row"><label for="' + id + '">' + it[0] + '</label><select id="' + id + '" name="' + name + '"><option value="">Select</option>' +
+            it[1].map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select></div>';
+        }
+      });
+      out += '</fieldset>';
+    });
+    hqFields.innerHTML = out;
+    hqFields.hidden = true;
+  })();
+  hqConsent.addEventListener('change', function () { hqFields.hidden = !hqConsent.checked; });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var ok = true, first = null;
@@ -978,6 +1073,10 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
     // Empty photo slots are left out so the email only lists photos that were added.
     Array.prototype.forEach.call(form.querySelectorAll('.photo input'), function (input) {
       if (!input.files.length) input.disabled = true;
+    });
+    // Questionnaire answers are sent only with consent, and unanswered questions are left out.
+    Array.prototype.forEach.call(hqFields.querySelectorAll('select, textarea'), function (el) {
+      if (!hqConsent.checked || !el.value.trim()) el.disabled = true;
     });
     form.action = RELAY;
     btn.disabled = true;
