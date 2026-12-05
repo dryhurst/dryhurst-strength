@@ -10,6 +10,7 @@
 
   gtag('config', 'GTM-WCDNPQR9');
   gtag('config', 'G-KK9XJHJ6T9');
+  gtag('config', 'AW-18614030928');
 </script>
 <!-- Plausible Analytics -->
 <script defer data-domain="dryhurststrength.com" src="https://plausible.io/js/script.outbound-links.tagged-events.js"></script>
@@ -135,5 +136,18 @@
     <p>This article is general education. It is not medical care, dietetic treatment, or psychotherapy. Talk to your doctor before starting a new training, nutrition, or supplement plan.</p>
   </div>
 </footer>
+<script>
+// Counts WhatsApp and phone taps as contact events for Plausible and Google.
+document.addEventListener('click', function (e) {
+  var link = e.target.closest ? e.target.closest('a[href^="https://wa.me"], a[href^="tel:"]') : null;
+  if (!link) return;
+  var method = link.href.indexOf('wa.me') > -1 ? 'whatsapp' : 'call';
+  if (window.plausible) window.plausible(method === 'whatsapp' ? 'WhatsApp click' : 'Call click');
+  if (window.gtag) {
+    window.gtag('event', 'contact', { method: method });
+    window.gtag('event', 'conversion', { send_to: method === 'whatsapp' ? 'AW-18614030928/zIW2CLn3_8UdENCk7qtF' : 'AW-18614030928/hyibCLz3_8UdENCk7qtF' });
+  }
+});
+</script>
 </body>
 </html>

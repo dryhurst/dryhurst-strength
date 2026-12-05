@@ -10,6 +10,7 @@
 
   gtag('config', 'GTM-WCDNPQR9');
   gtag('config', 'G-KK9XJHJ6T9');
+  gtag('config', 'AW-18614030928');
 </script>
 <!-- Plausible Analytics -->
 <script defer data-domain="dryhurststrength.com" src="https://plausible.io/js/script.outbound-links.tagged-events.js"></script>
@@ -1116,7 +1117,11 @@ document.addEventListener('click', function (e) {
   if (!link) return;
   var method = link.href.indexOf('wa.me') > -1 ? 'whatsapp' : 'call';
   window.plausible(method === 'whatsapp' ? 'WhatsApp click' : 'Call click');
-  if (window.gtag) window.gtag('event', 'contact', { method: method });
+  if (window.gtag) {
+    window.gtag('event', 'contact', { method: method });
+    // Google Ads conversion actions "WhatsApp click" and "Call click".
+    window.gtag('event', 'conversion', { send_to: method === 'whatsapp' ? 'AW-18614030928/zIW2CLn3_8UdENCk7qtF' : 'AW-18614030928/hyibCLz3_8UdENCk7qtF' });
+  }
 });
 </script>
 <script>
