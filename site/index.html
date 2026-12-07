@@ -1405,35 +1405,46 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 <script>
-// Sleigh bells on the banner's Apply now button: "ching-ching" the first time a mouse moves over it,
-// then once more on a random later pass, and never again on this visit. The sound is made here, with no audio file.
+// Sleigh bells on the banner's Apply now button: "ching-ching" every time a mouse moves over it.
+// The sound is made here, with no audio file.
 (function () {
   var btn = document.querySelector(".notice a"), AC = window.AudioContext || window.webkitAudioContext;
   if (!btn || !AC) return;
-  var ctx = null, plays = 0, busy = false;
-  function ching(at, level) {
-    var out = ctx.createGain();
-    out.gain.setValueAtTime(0.0001, at);
-    out.gain.exponentialRampToValueAtTime(level, at + 0.006);
-    out.gain.exponentialRampToValueAtTime(0.0001, at + 0.42);
-    out.connect(ctx.destination);
-    [2640, 3530, 4190, 5290, 6280, 7460].forEach(function (f, i) {     // the ring of several small bells
+  var ctx = null, busy = false;
+  // One shake of a strap of sleigh bells: a dozen small bells struck a few thousandths of a second apart,
+  // each with its own pitch and clashing overtones, plus the tick of the pellet inside. That scatter is the shimmer.
+  var BELLS = [2350, 2610, 2890, 3140, 3480, 3760, 4120], OVER = [1, 1.52, 2.09, 2.77, 3.46];
+  function strike(out, at, loud) {
+    var base = BELLS[Math.floor(Math.random() * BELLS.length)] * (0.98 + Math.random() * 0.04);
+    var ringFor = 0.22 + Math.random() * 0.26, env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, at);
+    env.gain.exponentialRampToValueAtTime(loud, at + 0.002);
+    env.gain.exponentialRampToValueAtTime(0.0001, at + ringFor);
+    env.connect(out);
+    OVER.forEach(function (m, i) {
       var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = i % 2 ? "triangle" : "sine";
-      o.frequency.value = f * (0.985 + Math.random() * 0.03);
-      g.gain.value = 0.9 / (1 + i * 0.5);
-      o.connect(g); g.connect(out); o.start(at); o.stop(at + 0.45);
+      o.frequency.value = base * m * (0.995 + Math.random() * 0.01);
+      g.gain.value = [0.55, 1, 0.8, 0.5, 0.3][i];
+      o.connect(g); g.connect(env); o.start(at); o.stop(at + ringFor + 0.02);
     });
-    var n = Math.floor(ctx.sampleRate * 0.05), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
-    for (var j = 0; j < n; j++) d[j] = (Math.random() * 2 - 1) * (1 - j / n);   // the short metal rattle at the start
-    var src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), ng = ctx.createGain();
-    src.buffer = buf; hp.type = "highpass"; hp.frequency.value = 5200; ng.gain.value = 0.5;
-    src.connect(hp); hp.connect(ng); ng.connect(out); src.start(at);
+    var n = Math.floor(ctx.sampleRate * 0.012), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (var j = 0; j < n; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / n, 2);
+    var tick = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), tg = ctx.createGain();
+    tick.buffer = buf; bp.type = "bandpass"; bp.frequency.value = 7000 + Math.random() * 3000; bp.Q.value = 1.2; tg.gain.value = loud * 2.2;
+    tick.connect(bp); bp.connect(tg); tg.connect(out); tick.start(at);
+  }
+  function shake(out, at, level) {
+    for (var i = 0; i < 13; i++) {
+      var late = Math.pow(Math.random(), 1.7) * 0.11;            // most of the bells land early, a few trail
+      strike(out, at + late, level * (0.5 + Math.random() * 0.5) * (1 - late * 3));
+    }
   }
   function ring() {
-    var now = ctx.currentTime + 0.02;
-    ching(now, 0.075); ching(now + 0.19, 0.095);
-    plays++;
+    var now = ctx.currentTime + 0.03, out = ctx.createGain(), hp = ctx.createBiquadFilter();
+    hp.type = "highpass"; hp.frequency.value = 1800;
+    out.gain.value = 0.5; out.connect(hp); hp.connect(ctx.destination);
+    shake(out, now, 0.05);                                       // ching
+    shake(out, now + 0.24, 0.062);                               // ching
   }
   function tryRing() {
     if (busy) return;
@@ -1446,8 +1457,7 @@ document.addEventListener('click', function (e) {
   }
   btn.addEventListener("pointerenter", function (e) {
     if (e.pointerType && e.pointerType !== "mouse") return;
-    if (plays === 0) tryRing();
-    else if (plays === 1 && Math.random() < 0.2) tryRing();
+    tryRing();
   });
 })();
 </script>
