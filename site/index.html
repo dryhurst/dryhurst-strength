@@ -1405,59 +1405,17 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 <script>
-// Sleigh bells on the banner's Apply now button: "ching-ching" every time a mouse moves over it.
-// The sound is made here, with no audio file.
+// Sleigh bells on the banner's Apply now button: a recorded "ching-ching" every time a mouse moves over it.
 (function () {
-  var btn = document.querySelector(".notice a"), AC = window.AudioContext || window.webkitAudioContext;
-  if (!btn || !AC) return;
-  var ctx = null, busy = false;
-  // One shake of a strap of sleigh bells: a dozen small bells struck a few thousandths of a second apart,
-  // each with its own pitch and clashing overtones, plus the tick of the pellet inside. That scatter is the shimmer.
-  var BELLS = [2350, 2610, 2890, 3140, 3480, 3760, 4120], OVER = [1, 1.52, 2.09, 2.77, 3.46];
-  function strike(out, at, loud) {
-    var base = BELLS[Math.floor(Math.random() * BELLS.length)] * (0.98 + Math.random() * 0.04);
-    var ringFor = 0.22 + Math.random() * 0.26, env = ctx.createGain();
-    env.gain.setValueAtTime(0.0001, at);
-    env.gain.exponentialRampToValueAtTime(loud, at + 0.002);
-    env.gain.exponentialRampToValueAtTime(0.0001, at + ringFor);
-    env.connect(out);
-    OVER.forEach(function (m, i) {
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.value = base * m * (0.995 + Math.random() * 0.01);
-      g.gain.value = [0.55, 1, 0.8, 0.5, 0.3][i];
-      o.connect(g); g.connect(env); o.start(at); o.stop(at + ringFor + 0.02);
-    });
-    var n = Math.floor(ctx.sampleRate * 0.012), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
-    for (var j = 0; j < n; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / n, 2);
-    var tick = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), tg = ctx.createGain();
-    tick.buffer = buf; bp.type = "bandpass"; bp.frequency.value = 7000 + Math.random() * 3000; bp.Q.value = 1.2; tg.gain.value = loud * 2.2;
-    tick.connect(bp); bp.connect(tg); tg.connect(out); tick.start(at);
-  }
-  function shake(out, at, level) {
-    for (var i = 0; i < 13; i++) {
-      var late = Math.pow(Math.random(), 1.7) * 0.11;            // most of the bells land early, a few trail
-      strike(out, at + late, level * (0.5 + Math.random() * 0.5) * (1 - late * 3));
-    }
-  }
-  function ring() {
-    var now = ctx.currentTime + 0.03, out = ctx.createGain(), hp = ctx.createBiquadFilter();
-    hp.type = "highpass"; hp.frequency.value = 1800;
-    out.gain.value = 0.5; out.connect(hp); hp.connect(ctx.destination);
-    shake(out, now, 0.05);                                       // ching
-    shake(out, now + 0.24, 0.062);                               // ching
-  }
-  function tryRing() {
-    if (busy) return;
-    if (!ctx) { try { ctx = new AC(); } catch (err) { return; } }
-    if (ctx.state === "running") { ring(); return; }
-    busy = true;                                   // browsers hold sound back until the visitor has clicked or pressed a key
-    var p = ctx.resume();
-    if (p && p.then) p.then(function () { busy = false; if (ctx.state === "running" && btn.matches(":hover")) ring(); }, function () { busy = false; });
-    setTimeout(function () { busy = false; }, 400);
-  }
+  var btn = document.querySelector(".notice a");
+  if (!btn || !window.Audio) return;
+  var bells = new Audio("audio/sleigh-bells.mp3");
+  bells.preload = "auto"; bells.volume = 0.7;
   btn.addEventListener("pointerenter", function (e) {
     if (e.pointerType && e.pointerType !== "mouse") return;
-    tryRing();
+    try { bells.currentTime = 0; } catch (err) {}
+    var p = bells.play();                          // browsers hold sound back until the visitor has clicked or pressed a key
+    if (p && p.catch) p.catch(function () {});
   });
 })();
 </script>
