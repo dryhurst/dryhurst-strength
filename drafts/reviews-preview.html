@@ -387,6 +387,7 @@ h1.label { line-height: 1.35; text-wrap: balance; }
 .btn.ghost:hover { border-color: var(--bone); color: var(--bone); }
 
 /* Announcement banner, above the header */
+.notice[hidden] { display: none; }
 .notice { position: relative; z-index: 20; background: var(--ember); color: #16110b; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
 .notice { overflow: hidden; }
 .notice canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -779,7 +780,8 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 </head>
 <body>
 
-<aside class="notice" aria-label="Availability">
+<!-- Christmas banner: hidden. Remove the "hidden" attribute to bring it back. -->
+<aside class="notice" aria-label="Availability" hidden>
   <canvas aria-hidden="true"></canvas>
   <svg class="pile" viewBox="0 0 34 20" aria-hidden="true"><path fill="#fff" d="M0 20q5-15 15-18 12 2 19 18z"/></svg>
   <svg class="mound" viewBox="0 0 22 10" aria-hidden="true"><path fill="#fff" d="M0 10q3-9 10-10 8 2 12 10z"/></svg>
@@ -1531,7 +1533,7 @@ document.addEventListener('click', function (e) {
 // Light snowfall behind the banner text. Skipped for visitors who ask for reduced motion.
 (function () {
   var bar = document.querySelector(".notice"), cv = bar && bar.querySelector("canvas");
-  if (!cv || !cv.getContext || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!cv || bar.hidden || !cv.getContext || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var ctx = cv.getContext("2d"), w = 0, h = 0, flakes = [], last = 0, wind = 0, windTo = 0;
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function make(anywhere) {
@@ -1581,7 +1583,7 @@ document.addEventListener('click', function (e) {
 // Then he shoulders the shovel and walks back. Skipped for visitors who ask for reduced motion.
 (function () {
   var bar = document.querySelector(".notice"), run = bar && bar.querySelector(".elf-run");
-  if (!run || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!run || bar.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   function q(sel) { return bar.querySelector(sel); }
   var flip = q(".elf .flip"), body = q(".elf .bob"), dig = q(".elf .dig");
   var legA = q(".elf .leg.a"), legB = q(".elf .leg.b"), mound = q(".mound"), pile = q(".pile");
@@ -1668,7 +1670,7 @@ document.addEventListener('click', function (e) {
 <script>
 // Sleigh bells on the banner's Apply now button: a recorded "ching-ching" every time a mouse moves over it.
 (function () {
-  var btn = document.querySelector(".notice a");
+  var btn = document.querySelector(".notice:not([hidden]) a");
   if (!btn || !window.Audio) return;
   var bells = new Audio("audio/sleigh-bells.mp3");
   bells.preload = "auto"; bells.volume = 0.7;
