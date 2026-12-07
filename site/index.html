@@ -279,39 +279,20 @@ h1.label { line-height: 1.35; text-wrap: balance; }
 .cheer.right { margin-right: 0; margin-left: auto; }
 .cheer .tree { width: 30px; height: 34px; }
 .cheer .flake { width: 20px; height: 20px; }
-/* The elf pushes snow from the left edge to the pile on the right, then walks back. */
+/* The elf shovels snow from the left tree to a pile at the right tree, then walks back. A script drives it. */
 .notice { --elf-h: 28px; }
 .notice .wrap { padding-bottom: 16px; }
-.notice .pile { position: absolute; right: 6px; bottom: 0; height: calc(var(--elf-h) * .62); width: calc(var(--elf-h) * 1.05); transform-origin: 50% 100%; animation: elf-pile var(--elf-t, 18s) ease-out infinite; }
-.elf-run { position: absolute; bottom: 0; left: calc(var(--elf-h) * -1.8); width: calc(var(--elf-h) * 1.65); height: var(--elf-h); pointer-events: none; animation: elf-run var(--elf-t, 18s) linear infinite; }
+.notice .pile, .notice .mound, .elf-run { position: absolute; bottom: 0; left: 0; z-index: 2; pointer-events: none; visibility: hidden; }
+.notice.elf-on .pile, .notice.elf-on .elf-run { visibility: visible; }
+.notice .pile { height: calc(var(--elf-h) * .62); width: calc(var(--elf-h) * 1.05); transform-origin: 50% 100%; }
+.notice .mound { height: calc(var(--elf-h) * .25); width: calc(var(--elf-h) * .55); transform-origin: 0 100%; }
+.elf-run { width: calc(var(--elf-h) * 1.65); height: var(--elf-h); }
 .elf-run .elf { display: block; width: 100%; height: 100%; overflow: visible; }
-.elf .flip { transform-origin: 24px 20px; animation: elf-flip var(--elf-t, 18s) step-end infinite; }
-.elf .bob { animation: elf-bob .28s ease-in-out infinite alternate; }
-.elf .leg { transform-origin: 21.3px 32px; animation: elf-step .56s ease-in-out infinite; }
-.elf .leg.b { transform-origin: 27.3px 32px; animation-delay: -.28s; }
-.elf .dig { transform-origin: 26px 25px; animation: elf-dig var(--elf-t, 18s) ease-in-out infinite; }
-.elf .push { transform-origin: 40px 40px; animation: elf-push var(--elf-t, 18s) linear infinite; }
-@keyframes elf-run {
-  0% { left: calc(var(--elf-h) * -1.8); }
-  54%, 62% { left: calc(100% - var(--elf-h) * 2.45 - 6px); }
-  96%, 100% { left: calc(var(--elf-h) * -1.8); }
-}
-@keyframes elf-flip { 0% { transform: scaleX(1); } 60% { transform: scaleX(-1); } 98% { transform: scaleX(1); } }
-@keyframes elf-bob { from { transform: translateY(0); } to { transform: translateY(-.7px); } }
-@keyframes elf-step { 0%, 100% { transform: rotate(-17deg); } 50% { transform: rotate(17deg); } }
-@keyframes elf-dig {
-  0%, 54% { transform: rotate(8deg); }
-  56.5% { transform: rotate(-42deg); }
-  58% { transform: rotate(-20deg); }
-  61%, 97% { transform: rotate(-78deg); }
-  100% { transform: rotate(8deg); }
-}
-@keyframes elf-push {
-  0% { transform: scale(.2); opacity: 1; }
-  54% { transform: scale(1); opacity: 1; }
-  56.5%, 100% { transform: scale(1); opacity: 0; }
-}
-@keyframes elf-pile { 0%, 55% { transform: scale(1); } 59% { transform: scale(1.35, 1.3); } 100% { transform: scale(1); } }
+.elf .flip { transform-origin: 24px 20px; }
+.elf .bob { transform-origin: 24px 40px; }
+.elf .leg { transform-origin: 21.3px 32px; }
+.elf .leg.b { transform-origin: 27.3px 32px; }
+.elf .dig { transform-origin: 26px 25px; }
 .stage { position: relative; }
 
 /* Header */
@@ -643,7 +624,6 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .elf-run, .elf-run *, .notice .pile { animation: none !important; }
   * { transition: none !important; }
 }
 </style>
@@ -653,10 +633,10 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 <aside class="notice" aria-label="Availability">
   <canvas aria-hidden="true"></canvas>
   <svg class="pile" viewBox="0 0 34 20" aria-hidden="true"><path fill="#fff" d="M0 20q5-15 15-18 12 2 19 18z"/></svg>
+  <svg class="mound" viewBox="0 0 22 10" aria-hidden="true"><path fill="#fff" d="M0 10q3-9 10-10 8 2 12 10z"/></svg>
   <div class="elf-run" aria-hidden="true">
     <svg class="elf" viewBox="0 0 66 40">
       <g class="flip"><g class="bob">
-        <path class="push" fill="#fff" d="M38 40q3-9 10-10 8 2 11 10z"/>
         <g class="leg a"><rect x="20" y="32" width="2.6" height="6.5" fill="#c22b2b"/><ellipse cx="22" cy="39" rx="3.2" ry="1.4" fill="#3b2412"/></g>
         <g class="leg b"><rect x="26" y="32" width="2.6" height="6.5" fill="#c22b2b"/><ellipse cx="28" cy="39" rx="3.2" ry="1.4" fill="#3b2412"/></g>
         <rect x="18" y="21.5" width="12.5" height="12" rx="3" fill="#1d5a36"/>
@@ -1309,7 +1289,6 @@ document.addEventListener('click', function (e) {
   function size() {
     var d = Math.min(window.devicePixelRatio || 1, 2);
     w = bar.clientWidth; h = bar.clientHeight;
-    bar.style.setProperty('--elf-t', Math.max(12, Math.round(w / 45)) + 's');  // the elf walks at a steady pace on any screen
     cv.width = Math.round(w * d); cv.height = Math.round(h * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
     var want = Math.max(10, Math.round(w / 26));
@@ -1335,6 +1314,86 @@ document.addEventListener('click', function (e) {
   }
   size();
   if (window.ResizeObserver) new ResizeObserver(size).observe(bar); else addEventListener("resize", size);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { last = 0; requestAnimationFrame(frame); } });
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+// The banner elf. He shovels a mound of snow from the left tree to the pile at the right tree in strokes,
+// sometimes just leaning in and pushing, then shoulders the shovel and walks back. Skipped for reduced motion.
+(function () {
+  var bar = document.querySelector(".notice"), run = bar && bar.querySelector(".elf-run");
+  if (!run || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function q(sel) { return bar.querySelector(sel); }
+  var flip = q(".elf .flip"), body = q(".elf .bob"), dig = q(".elf .dig"), legA = q(".elf .leg.a"), legB = q(".elf .leg.b");
+  var mound = q(".mound"), pile = q(".pile"), trees = bar.querySelectorAll(".cheer .tree");
+  if (!flip || !mound || !pile || trees.length < 2) return;
+  var k = 1, x0 = 0, pileL = 0, ex = 0, mx = 0, mode = "rest", t = 0, wait = 0.5, strokes = 3, pushT = 0, slide = 0;
+  var phase = 0, amp = 0, rot = 8, tx = 0, lean = 0, face = 1, bump = 0, last = 0;
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function measure() {
+    var b = bar.getBoundingClientRect(), l = trees[0].getBoundingClientRect(), r = trees[trees.length - 1].getBoundingClientRect();
+    k = run.clientHeight / 40;
+    x0 = l.left - b.left + l.width / 2 - 24 * k;
+    pileL = r.left - b.left + r.width / 2 - run.clientHeight * 1.05 / 2;
+    pile.style.left = pileL.toFixed(1) + "px";
+  }
+  function strokesNext() { strokes = Math.round(rnd(2, 5)); }
+  function frame(now) {
+    var dt = Math.min((now - last) / 1000 || 0, 0.05); last = now;
+    var moved = 0, wantRot = 8, wantTx = 0, wantLean = 0, quick = 9, d;
+    var prog = Math.min(1, Math.max(0, (mx - x0) / Math.max(1, pileL - x0))), ms = 0.35 + 0.65 * prog;
+    if (mode === "rest") {
+      wait -= dt;
+      if (wait <= 0) { ex = x0; mx = ex + 41 * k; face = 1; slide = 0; t = 0; mode = "stroke"; strokesNext(); }
+    } else if (mode === "push") {                      // lean in and walk the snow forward
+      d = 30 * dt; ex += d; moved = d; wantLean = 6;
+      if (ex + 41 * k > mx) mx = ex + 41 * k;
+      pushT -= dt;
+      if (pushT <= 0) { mode = "stroke"; t = 0; strokesNext(); }
+    } else if (mode === "stroke") {                    // step up, draw back, shove, recover
+      t += dt / 1.15;
+      if (t < 0.35) {
+        d = Math.min(Math.max(mx - 37 * k - ex, 0), 60 * dt); ex += d; moved = d; wantRot = -20; wantTx = -3;
+      } else if (t < 0.6) {
+        d = 38 * dt; ex += d; moved = d; wantRot = 13; wantTx = 6; wantLean = 8; quick = 16; slide = 34;
+        if (ex + (40 + tx) * k > mx) mx = ex + (40 + tx) * k;
+      } else {
+        mx += slide * dt; slide *= Math.exp(-dt * 5);   // the shoved snow slides on a little
+      }
+      if (t >= 1) {
+        t = 0;
+        if (--strokes <= 0) { if (Math.random() < 0.6) { mode = "push"; pushT = rnd(1.4, 3.2); } else strokesNext(); }
+      }
+    } else if (mode === "dump") {                      // flick the last of it onto the pile
+      t += dt; wantRot = t < 0.3 ? -45 : 8; quick = 14;
+      if (t > 1) { mode = "back"; face = -1; }
+    } else if (mode === "back") {                      // shovel over the shoulder, walk home
+      d = 44 * dt; ex -= d; moved = d; wantRot = -78;
+      if (ex <= x0) { ex = x0; mode = "rest"; wait = 0.7; face = 1; }
+    }
+    if ((mode === "push" || mode === "stroke") && mx + 22 * k * ms * 0.55 >= pileL + 3 * k) { mode = "dump"; t = 0; bump = 1; }
+    rot += (wantRot - rot) * Math.min(1, dt * quick);
+    tx += (wantTx - tx) * Math.min(1, dt * quick);
+    lean += (wantLean - lean) * Math.min(1, dt * 8);
+    amp += ((moved > 0 ? 1 : 0) - amp) * Math.min(1, dt * 10);
+    phase += moved * 0.28;
+    bump *= Math.exp(-dt / 5);
+    var leg = 17 * amp * Math.sin(phase), shoving = mode === "push" || mode === "stroke";
+    run.style.transform = "translateX(" + ex.toFixed(1) + "px)";
+    flip.style.transform = "scaleX(" + face + ")";
+    body.style.transform = "rotate(" + lean.toFixed(1) + "deg) translateY(" + (-0.7 * amp * Math.abs(Math.sin(phase))).toFixed(2) + "px)";
+    dig.style.transform = "translate(" + tx.toFixed(1) + "px, 0) rotate(" + rot.toFixed(1) + "deg)";
+    legA.style.transform = "rotate(" + leg.toFixed(1) + "deg)";
+    legB.style.transform = "rotate(" + (-leg).toFixed(1) + "deg)";
+    mound.style.visibility = shoving ? "visible" : "hidden";
+    mound.style.transform = "translateX(" + mx.toFixed(1) + "px) scale(" + ms.toFixed(2) + ")";
+    pile.style.transform = "scale(" + (1 + 0.3 * bump).toFixed(3) + ")";
+    if (!document.hidden) requestAnimationFrame(frame);
+  }
+  measure();
+  bar.classList.add("elf-on");
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(bar); else addEventListener("resize", measure);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { last = 0; requestAnimationFrame(frame); } });
   requestAnimationFrame(frame);
 })();
