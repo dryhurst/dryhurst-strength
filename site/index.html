@@ -258,8 +258,10 @@ h1.label { line-height: 1.35; text-wrap: balance; }
 
 /* Announcement banner, above the header */
 .notice { position: sticky; top: 0; z-index: 20; background: var(--ember); color: #16110b; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.notice { overflow: hidden; }
+.notice canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .notice .wrap {
-  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 22px;
+  position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 22px;
   padding-top: 10px; padding-bottom: 10px; text-align: center;
 }
 .notice p {
@@ -611,6 +613,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 <body>
 
 <aside class="notice" aria-label="Availability">
+  <canvas aria-hidden="true"></canvas>
   <div class="wrap">
     <span class="cheer" aria-hidden="true"><svg class="tree" viewBox="0 0 28 32"><path fill="#1d5a36" d="M14 3l7 10h-3.5l6.500 9h-4.500l6.500 7H2l6.500-7H4l6.500-9H7z"/><rect x="12" y="29" width="4" height="3" fill="#4a2f1a"/><path fill="#fff" d="M14 0l1 2.200 2.400.3-1.800 1.600.5 2.400L14 5.300l-2.100 1.200.5-2.400-1.800-1.600 2.400-.3z"/><circle cx="11" cy="18" r="1.400" fill="#c22b2b"/><circle cx="17" cy="24" r="1.400" fill="#c22b2b"/><circle cx="15.500" cy="14" r="1.200" fill="#fff"/><circle cx="9" cy="25.500" r="1.200" fill="#fff"/></svg><svg class="flake" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"><path d="M12 2v20M3.300 7l17.400 10M3.300 17L20.700 7M12 5.500l-2.200-2M12 5.500l2.200-2M12 18.500l-2.200 2M12 18.500l2.200 2"/></svg></span>
     <p>Act now. Only three new client spots are open. Get them before the New Year rush.</p>
@@ -1202,6 +1205,53 @@ document.addEventListener('click', function (e) {
     }); });
   }
   document.documentElement.style.setProperty('--terrazzo', 'url(' + c.toDataURL('image/png') + ')');
+})();
+</script>
+<script>
+// Light snowfall behind the banner text. Skipped for visitors who ask for reduced motion.
+(function () {
+  var bar = document.querySelector(".notice"), cv = bar && bar.querySelector("canvas");
+  if (!cv || !cv.getContext || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ctx = cv.getContext("2d"), w = 0, h = 0, flakes = [], last = 0, wind = 0, windTo = 0;
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function make(anywhere) {
+    var depth = Math.random();                       // 0 is far away, 1 is close
+    return {
+      x: rnd(-10, w + 10), y: anywhere ? rnd(-4, h) : rnd(-12, -3),
+      r: 0.7 + depth * 1.7, vy: 9 + depth * 17 + rnd(0, 5), a: 0.35 + depth * 0.55,
+      sway: rnd(3, 9), rate: rnd(0.5, 1.4), phase: rnd(0, 6.28)
+    };
+  }
+  function size() {
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    w = bar.clientWidth; h = bar.clientHeight;
+    cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    var want = Math.max(10, Math.round(w / 26));
+    while (flakes.length < want) flakes.push(make(true));
+    flakes.length = want;
+  }
+  function frame(t) {
+    var dt = Math.min((t - last) / 1000 || 0, 0.05); last = t;
+    if (Math.random() < 0.004) windTo = rnd(-7, 7);  // the breeze shifts now and then
+    wind += (windTo - wind) * dt * 0.4;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#fff";
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.phase += f.rate * dt;
+      f.y += f.vy * dt;
+      f.x += (Math.cos(f.phase) * f.sway + wind * (0.4 + f.r / 2.4)) * dt;
+      if (f.y > h + 4 || f.x < -14 || f.x > w + 14) { flakes[i] = f = make(false); }
+      ctx.globalAlpha = f.a;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+    }
+    if (!document.hidden) requestAnimationFrame(frame);
+  }
+  size();
+  if (window.ResizeObserver) new ResizeObserver(size).observe(bar); else addEventListener("resize", size);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { last = 0; requestAnimationFrame(frame); } });
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
