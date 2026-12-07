@@ -34,8 +34,6 @@ header.top { border-bottom: 1px solid var(--line); }
   text-transform: uppercase; text-decoration: none; color: var(--bone);
 }
 .mark span { color: var(--ember); }
-.mark svg { width: 1.25em; height: 1.25em; margin-right: .3em; vertical-align: -.28em; fill: var(--ember); }
-footer .mark svg { fill: #8a4a17; }
 .btn {
   display: inline-block; font-family: var(--display); font-weight: 800; font-size: 1.1rem; letter-spacing: .1em;
   text-transform: uppercase; text-decoration: none; padding: .7em 1.3em .62em;

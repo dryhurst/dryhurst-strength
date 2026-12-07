@@ -279,28 +279,39 @@ h1.label { line-height: 1.35; text-wrap: balance; }
 .cheer.right { margin-right: 0; margin-left: auto; }
 .cheer .tree { width: 30px; height: 34px; }
 .cheer .flake { width: 20px; height: 20px; }
-.cheer .elf-room { display: block; width: 62px; height: 1px; }
-.notice .elf {
-  position: absolute; bottom: 0; width: 66px; height: 40px; pointer-events: none; overflow: visible;
-  left: calc(max(0px, (100% - var(--max)) / 2) + var(--gutter) + 36px);
+/* The elf pushes snow from the left edge to the pile on the right, then walks back. */
+.notice { --elf-h: 28px; }
+.notice .wrap { padding-bottom: 16px; }
+.notice .pile { position: absolute; right: 6px; bottom: 0; height: calc(var(--elf-h) * .62); width: calc(var(--elf-h) * 1.05); transform-origin: 50% 100%; animation: elf-pile var(--elf-t, 18s) ease-out infinite; }
+.elf-run { position: absolute; bottom: 0; left: calc(var(--elf-h) * -1.8); width: calc(var(--elf-h) * 1.65); height: var(--elf-h); pointer-events: none; animation: elf-run var(--elf-t, 18s) linear infinite; }
+.elf-run .elf { display: block; width: 100%; height: 100%; overflow: visible; }
+.elf .flip { transform-origin: 24px 20px; animation: elf-flip var(--elf-t, 18s) step-end infinite; }
+.elf .bob { animation: elf-bob .28s ease-in-out infinite alternate; }
+.elf .leg { transform-origin: 21.3px 32px; animation: elf-step .56s ease-in-out infinite; }
+.elf .leg.b { transform-origin: 27.3px 32px; animation-delay: -.28s; }
+.elf .dig { transform-origin: 26px 25px; animation: elf-dig var(--elf-t, 18s) ease-in-out infinite; }
+.elf .push { transform-origin: 40px 40px; animation: elf-push var(--elf-t, 18s) linear infinite; }
+@keyframes elf-run {
+  0% { left: calc(var(--elf-h) * -1.8); }
+  54%, 62% { left: calc(100% - var(--elf-h) * 2.45 - 6px); }
+  96%, 100% { left: calc(var(--elf-h) * -1.8); }
 }
-.elf .body { transform-origin: 24px 40px; animation: elf-lean 2.6s ease-in-out infinite; }
-.elf .dig { transform-origin: 26px 25px; animation: elf-dig 2.6s ease-in-out infinite; }
-.elf .load { animation: elf-load 2.6s linear infinite; }
-.elf .clump { animation: elf-toss 2.6s linear infinite; }
-.elf .pile { transform-origin: 55px 40px; animation: elf-pile 2.6s ease-out infinite; }
-@keyframes elf-dig { 0%, 100% { transform: rotate(-8deg); } 16% { transform: rotate(9deg) translateX(1.5px); } 30% { transform: rotate(6deg) translateX(3px); } 52% { transform: rotate(-38deg); } 60% { transform: rotate(-52deg); } 76% { transform: rotate(-30deg); } }
-@keyframes elf-lean { 0%, 100% { transform: rotate(0deg); } 16%, 30% { transform: rotate(7deg); } 56% { transform: rotate(-4deg); } 76% { transform: rotate(-1deg); } }
-@keyframes elf-load { 0%, 22% { opacity: 0; } 28%, 58% { opacity: 1; } 60%, 100% { opacity: 0; } }
-@keyframes elf-toss {
-  0%, 58% { opacity: 0; transform: translate(0, 0); }
-  59% { opacity: 1; transform: translate(0, 0); }
-  66% { opacity: 1; transform: translate(6px, -5px); }
-  72% { opacity: 1; transform: translate(10px, -2px); }
-  78% { opacity: 1; transform: translate(13px, 6px); }
-  80%, 100% { opacity: 0; transform: translate(13px, 7px); }
+@keyframes elf-flip { 0% { transform: scaleX(1); } 60% { transform: scaleX(-1); } 98% { transform: scaleX(1); } }
+@keyframes elf-bob { from { transform: translateY(0); } to { transform: translateY(-.7px); } }
+@keyframes elf-step { 0%, 100% { transform: rotate(-17deg); } 50% { transform: rotate(17deg); } }
+@keyframes elf-dig {
+  0%, 54% { transform: rotate(8deg); }
+  56.5% { transform: rotate(-42deg); }
+  58% { transform: rotate(-20deg); }
+  61%, 97% { transform: rotate(-78deg); }
+  100% { transform: rotate(8deg); }
 }
-@keyframes elf-pile { 0%, 77%, 100% { transform: scale(1); } 82% { transform: scale(1.05, .93); } 90% { transform: scale(.98, 1.04); } }
+@keyframes elf-push {
+  0% { transform: scale(.2); opacity: 1; }
+  54% { transform: scale(1); opacity: 1; }
+  56.5%, 100% { transform: scale(1); opacity: 0; }
+}
+@keyframes elf-pile { 0%, 55% { transform: scale(1); } 59% { transform: scale(1.35, 1.3); } 100% { transform: scale(1); } }
 .stage { position: relative; }
 
 /* Header */
@@ -325,8 +336,6 @@ header.top .wrap {
   letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
 }
 .mark span { color: var(--ember); }
-.mark svg { width: 1.25em; height: 1.25em; margin-right: .3em; vertical-align: -.28em; fill: var(--ember); }
-footer .mark svg { fill: #8a4a17; }
 nav.links { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 34px); }
 nav.links a {
   font-family: var(--display); font-weight: 600; font-size: 1.02rem;
@@ -389,6 +398,8 @@ nav.links .btn { font-size: 1rem; padding: .6em 1.1em .52em; }
 
 /* Sections */
 section { padding: clamp(72px, 10vw, 136px) 0; }
+/* The dumbbell from the business card, large and faint behind the process steps. */
+#process { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-35 32 32)' fill='%23d4853f' fill-opacity='.13'%3E%3Crect x='18' y='28.5' width='28' height='7'/%3E%3Crect x='12' y='15' width='9' height='34' rx='2.5'/%3E%3Crect x='43' y='15' width='9' height='34' rx='2.5'/%3E%3Crect x='4' y='22' width='6.5' height='20' rx='2'/%3E%3Crect x='53.5' y='22' width='6.5' height='20' rx='2'/%3E%3C/g%3E%3C/svg%3E") no-repeat right -70px center / clamp(320px, 46vw, 620px) auto; }
 .sec-head { display: grid; gap: 18px; margin-bottom: clamp(36px, 5vw, 64px); }
 
 /* Name origin */
@@ -592,13 +603,11 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 }
 @media (max-width: 920px) {
   html { scroll-padding-top: 92px; }
-  .notice .wrap { flex-wrap: nowrap; justify-content: space-between; gap: 14px; padding-top: 8px; padding-bottom: 8px; text-align: left; }
+  .notice .wrap { flex-wrap: nowrap; justify-content: space-between; gap: 14px; padding-top: 8px; padding-bottom: 20px; text-align: left; }
   .notice p { font-size: .92rem; letter-spacing: .08em; }
   .notice a { font-size: .92rem; padding: .5em .9em .42em; }
   .cheer .flake { display: none; }
-  .cheer:not(.right) .tree { display: none; }
-  .cheer .elf-room { width: 44px; }
-  .notice .elf { left: 8px; width: 50px; height: 30px; }
+  .notice { --elf-h: 22px; }
   .cheer .tree { width: 22px; height: 25px; }
   .notice .wrap { padding-left: 12px; padding-right: 12px; gap: 10px; }
   nav.links a:not(.btn) { display: none; }
@@ -634,7 +643,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .elf * { animation: none !important; }
+  .elf-run, .elf-run *, .notice .pile { animation: none !important; }
   * { transition: none !important; }
 }
 </style>
@@ -643,35 +652,35 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 
 <aside class="notice" aria-label="Availability">
   <canvas aria-hidden="true"></canvas>
+  <svg class="pile" viewBox="0 0 34 20" aria-hidden="true"><path fill="#fff" d="M0 20q5-15 15-18 12 2 19 18z"/></svg>
+  <div class="elf-run" aria-hidden="true">
+    <svg class="elf" viewBox="0 0 66 40">
+      <g class="flip"><g class="bob">
+        <path class="push" fill="#fff" d="M38 40q3-9 10-10 8 2 11 10z"/>
+        <g class="leg a"><rect x="20" y="32" width="2.6" height="6.5" fill="#c22b2b"/><ellipse cx="22" cy="39" rx="3.2" ry="1.4" fill="#3b2412"/></g>
+        <g class="leg b"><rect x="26" y="32" width="2.6" height="6.5" fill="#c22b2b"/><ellipse cx="28" cy="39" rx="3.2" ry="1.4" fill="#3b2412"/></g>
+        <rect x="18" y="21.5" width="12.5" height="12" rx="3" fill="#1d5a36"/>
+        <rect x="18" y="28.5" width="12.5" height="2.2" fill="#16110b"/><rect x="23" y="28.2" width="2.8" height="2.8" fill="#f0c24a"/>
+        <path fill="#f2c9a0" d="M20 15.5l-3.6-1.8 2.9 4.300z"/>
+        <circle cx="24.5" cy="17" r="5" fill="#f2c9a0"/>
+        <circle cx="26.8" cy="16.6" r=".7" fill="#16110b"/><path d="M26 19.300q1.3.9 2.5-.2" fill="none" stroke="#16110b" stroke-width=".6" stroke-linecap="round"/>
+        <path fill="#c22b2b" d="M19.2 14q.8-10-5.2-8.6 8-3.4 16 8.600z"/>
+        <rect x="18.5" y="12.8" width="12" height="2.4" rx="1.2" fill="#fff"/><circle cx="13.8" cy="5.6" r="2" fill="#fff"/>
+        <g class="dig">
+          <path d="M27 22l13 13" stroke="#6b4423" stroke-width="1.5" stroke-linecap="round"/>
+          <path fill="#dfe6ea" stroke="#8b979e" stroke-width=".4" d="M38 33.200l5 1.8-1.8 4.2-5.2-2z"/>
+          <path d="M25 24.5l7 3.5" stroke="#1d5a36" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="32.3" cy="28" r="1.5" fill="#f2c9a0"/>
+        </g>
+      </g></g>
+    </svg>
+  </div>
   <div class="wrap">
-    <span class="cheer" aria-hidden="true"><svg class="tree" viewBox="0 0 28 32"><path fill="#1d5a36" d="M14 3l7 10h-3.5l6.500 9h-4.500l6.500 7H2l6.500-7H4l6.500-9H7z"/><rect x="12" y="29" width="4" height="3" fill="#4a2f1a"/><path fill="#fff" d="M14 0l1 2.200 2.400.3-1.800 1.600.5 2.400L14 5.300l-2.100 1.200.5-2.400-1.800-1.600 2.400-.3z"/><circle cx="11" cy="18" r="1.400" fill="#c22b2b"/><circle cx="17" cy="24" r="1.400" fill="#c22b2b"/><circle cx="15.500" cy="14" r="1.200" fill="#fff"/><circle cx="9" cy="25.500" r="1.200" fill="#fff"/></svg><i class="elf-room"></i></span>
+    <span class="cheer" aria-hidden="true"><svg class="tree" viewBox="0 0 28 32"><path fill="#1d5a36" d="M14 3l7 10h-3.5l6.500 9h-4.500l6.500 7H2l6.500-7H4l6.500-9H7z"/><rect x="12" y="29" width="4" height="3" fill="#4a2f1a"/><path fill="#fff" d="M14 0l1 2.200 2.400.3-1.800 1.600.5 2.400L14 5.300l-2.100 1.200.5-2.400-1.800-1.600 2.400-.3z"/><circle cx="11" cy="18" r="1.400" fill="#c22b2b"/><circle cx="17" cy="24" r="1.400" fill="#c22b2b"/><circle cx="15.500" cy="14" r="1.200" fill="#fff"/><circle cx="9" cy="25.500" r="1.200" fill="#fff"/></svg><svg class="flake" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"><path d="M12 2v20M3.300 7l17.400 10M3.300 17L20.700 7M12 5.500l-2.200-2M12 5.500l2.200-2M12 18.500l-2.200 2M12 18.500l2.200 2"/></svg></span>
     <p>Act now. Only three new client spots are open. Get them before the New Year rush.</p>
     <a href="#apply-form">Apply now</a>
     <span class="cheer right" aria-hidden="true"><svg class="flake" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"><path d="M12 2v20M3.300 7l17.400 10M3.300 17L20.700 7M12 5.500l-2.200-2M12 5.500l2.200-2M12 18.500l-2.200 2M12 18.500l2.200 2"/></svg><svg class="tree" viewBox="0 0 28 32"><path fill="#1d5a36" d="M14 3l7 10h-3.5l6.500 9h-4.500l6.500 7H2l6.500-7H4l6.500-9H7z"/><rect x="12" y="29" width="4" height="3" fill="#4a2f1a"/><path fill="#fff" d="M14 0l1 2.200 2.400.3-1.800 1.600.5 2.400L14 5.300l-2.100 1.200.5-2.400-1.800-1.600 2.400-.3z"/><circle cx="11" cy="18" r="1.400" fill="#c22b2b"/><circle cx="17" cy="24" r="1.400" fill="#c22b2b"/><circle cx="15.500" cy="14" r="1.200" fill="#fff"/><circle cx="9" cy="25.500" r="1.200" fill="#fff"/></svg></span>
   </div>
-  <svg class="elf" viewBox="0 0 66 40" aria-hidden="true">
-    <path class="pile" fill="#fff" d="M43 40q4-10 12-12 8 1 11 12z"/>
-    <path fill="#fff" d="M32 40q5-4 11 0z"/>
-    <circle class="clump" cx="43" cy="21" r="2.2" fill="#fff"/>
-    <g class="body">
-      <ellipse cx="21.5" cy="39" rx="3.2" ry="1.4" fill="#3b2412"/><ellipse cx="27.5" cy="39" rx="3.2" ry="1.4" fill="#3b2412"/>
-      <rect x="20" y="32" width="2.6" height="6.5" fill="#c22b2b"/><rect x="26" y="32" width="2.6" height="6.5" fill="#c22b2b"/>
-      <rect x="18" y="21.5" width="12.5" height="12" rx="3" fill="#1d5a36"/>
-      <rect x="18" y="28.5" width="12.5" height="2.2" fill="#16110b"/><rect x="23" y="28.2" width="2.8" height="2.8" fill="#f0c24a"/>
-      <path fill="#f2c9a0" d="M20 15.500l-3.6-1.8 2.9 4.300z"/>
-      <circle cx="24.5" cy="17" r="5" fill="#f2c9a0"/>
-      <circle cx="26.8" cy="16.6" r=".7" fill="#16110b"/><path d="M26 19.300q1.3.9 2.5-.2" fill="none" stroke="#16110b" stroke-width=".6" stroke-linecap="round"/>
-      <path fill="#c22b2b" d="M19.2 14q.8-10-5.2-8.6 8-3.4 16 8.600z"/>
-      <rect x="18.5" y="12.8" width="12" height="2.4" rx="1.2" fill="#fff"/><circle cx="13.8" cy="5.6" r="2" fill="#fff"/>
-      <g class="dig">
-        <path d="M27 22l13 13" stroke="#6b4423" stroke-width="1.5" stroke-linecap="round"/>
-        <path fill="#dfe6ea" stroke="#8b979e" stroke-width=".4" d="M38 33.200l5 1.8-1.8 4.2-5.2-2z"/>
-        <ellipse class="load" cx="39.6" cy="35" rx="3" ry="1.7" fill="#fff"/>
-        <path d="M25 24.500l7 3.5" stroke="#1d5a36" stroke-width="2.8" stroke-linecap="round"/>
-        <circle cx="32.3" cy="28" r="1.5" fill="#f2c9a0"/>
-      </g>
-    </g>
-  </svg>
 </aside>
 
 <div class="stage">
@@ -683,7 +692,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
     </div>
   </div>
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="DRYHURST STRENGTH, home"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-35 32 32)"><rect x="18" y="28.5" width="28" height="7"/><rect x="12" y="15" width="9" height="34" rx="2.5"/><rect x="43" y="15" width="9" height="34" rx="2.5"/><rect x="4" y="22" width="6.5" height="20" rx="2"/><rect x="53.5" y="22" width="6.5" height="20" rx="2"/></g></svg>DRYHURST <span>STRENGTH</span></a>
+    <a class="mark" href="#top" aria-label="DRYHURST STRENGTH, home">DRYHURST<span>STRENGTH</span></a>
     <nav class="links" aria-label="Sections">
       <a href="#work">The work</a>
       <a href="#process">Process</a>
@@ -1045,7 +1054,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 
 <footer>
   <div class="wrap">
-    <a class="mark" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-35 32 32)"><rect x="18" y="28.5" width="28" height="7"/><rect x="12" y="15" width="9" height="34" rx="2.5"/><rect x="43" y="15" width="9" height="34" rx="2.5"/><rect x="4" y="22" width="6.5" height="20" rx="2"/><rect x="53.5" y="22" width="6.5" height="20" rx="2"/></g></svg>DRYHURST <span>STRENGTH</span></a>
+    <a class="mark" href="#top">DRYHURST<span>STRENGTH</span></a>
     <p>DRYHURST STRENGTH. Private 1:1 strength, nutrition, and mindset coaching in Oak Park and River Forest, Illinois. Call, text, or WhatsApp <a href="tel:+17086649771">708-664-9771</a>.</p>
     <div class="fine">
       <p>Coaching is education and training support. It is not medical care, dietetic treatment, or psychotherapy. Clinical care recommendations, including labs and hormone replacement protocols, are yours to review with a licensed clinician. Talk to your doctor before starting a new training, nutrition, or supplement plan.</p>
@@ -1300,6 +1309,7 @@ document.addEventListener('click', function (e) {
   function size() {
     var d = Math.min(window.devicePixelRatio || 1, 2);
     w = bar.clientWidth; h = bar.clientHeight;
+    bar.style.setProperty('--elf-t', Math.max(12, Math.round(w / 45)) + 's');  // the elf walks at a steady pace on any screen
     cv.width = Math.round(w * d); cv.height = Math.round(h * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
     var want = Math.max(10, Math.round(w / 26));
