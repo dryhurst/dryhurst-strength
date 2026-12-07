@@ -307,7 +307,7 @@ h1.label { line-height: 1.35; text-wrap: balance; }
 .notice .wrap { padding-bottom: 16px; }
 .notice .pile, .notice .mound, .elf-run { position: absolute; bottom: 0; left: 0; z-index: 2; pointer-events: none; visibility: hidden; }
 .notice.elf-on .pile, .notice.elf-on .elf-run { visibility: visible; }
-.notice .pile { height: calc(var(--elf-h) * .62); width: calc(var(--elf-h) * 1.05); transform-origin: 50% 100%; }
+.notice .pile { height: calc(var(--elf-h) * .62); width: calc(var(--elf-h) * 1.05); transform-origin: 0 100%; }
 .notice .mound { height: calc(var(--elf-h) * .25); width: calc(var(--elf-h) * .55); transform-origin: 0 100%; }
 .elf-run { width: calc(var(--elf-h) * 1.65); height: var(--elf-h); }
 .elf-run .elf { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -1358,19 +1358,22 @@ document.addEventListener('click', function (e) {
   if (!flip || !mound || !pile || trees.length < 2) return;
   var k = 1, x0 = 0, pileL = 0, ex = 0, mx = 0, mode = "rest", t = 0, wait = 0.5, strokes = 3, pushT = 0, len = 1.5;
   var phase = 0, amp = 0, rot = 8, tx = 0, lean = 0, face = 1, bump = 0, last = 0;
+  var pileW = 0, grow = 0.45, growTo = 0.45;          // the pile starts small and gains a little with every load, up to a cap
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function measure() {
     var b = bar.getBoundingClientRect(), l = trees[0].getBoundingClientRect(), r = (bar.querySelector(".wrap > a") || trees[trees.length - 1]).getBoundingClientRect();
     k = run.clientHeight / 40;
     x0 = l.left - b.left + l.width / 2 - 24 * k;
-    pileL = r.left - b.left - run.clientHeight * 1.05 - 8;   // the pile sits just left of the Apply now button
+    pileW = run.clientHeight * 1.05;
+    pileL = r.left - b.left - pileW - 8;                     // the pile sits just left of the Apply now button
     pile.style.left = pileL.toFixed(1) + "px";
   }
   function nextStrokes() { strokes = Math.round(rnd(2, 5)); t = 0; len = rnd(1.35, 1.7); }
   function frame(now) {
     var dt = Math.min((now - last) / 1000 || 0, 0.05); last = now;
     var moved = 0, wantRot = 9, wantTx = 0, wantLean = 0, quick = 9, d, u;
-    var prog = Math.min(1, Math.max(0, (mx - x0) / Math.max(1, pileL - x0))), size = 0.4 + 0.6 * prog;
+    var edge = pileL + pileW * (1 - grow);                   // where the pile's left side is at its current size
+    var prog = Math.min(1, Math.max(0, (mx - x0) / Math.max(1, edge - x0))), size = 0.4 + 0.6 * prog;
     if (mode === "rest") {
       wait -= dt;
       if (wait <= 0) { ex = x0; mx = ex + 38 * k; face = 1; tx = -4; mode = "stroke"; nextStrokes(); }
@@ -1401,13 +1404,14 @@ document.addEventListener('click', function (e) {
       d = 44 * dt; ex -= d; moved = d; wantRot = -78;
       if (ex <= x0) { ex = x0; mode = "rest"; wait = 0.7; face = 1; }
     }
-    if ((mode === "push" || mode === "stroke") && mx + 22 * k * size * 0.55 >= pileL + 3 * k) { mode = "done"; t = 0; bump = 1; }
+    if ((mode === "push" || mode === "stroke") && mx + 22 * k * size * 0.55 >= edge + 3 * k) { mode = "done"; t = 0; bump = 1; growTo = Math.min(1.6, growTo + 0.115); }
     rot += (wantRot - rot) * Math.min(1, dt * quick);
     tx += (wantTx - tx) * Math.min(1, dt * quick);
     lean += (wantLean - lean) * Math.min(1, dt * 8);
     amp += ((moved > 0.02 ? 1 : 0) - amp) * Math.min(1, dt * 10);
     phase += moved * 0.28;
-    bump *= Math.exp(-dt / 5);
+    bump *= Math.exp(-dt / 1.2);
+    grow += (growTo - grow) * Math.min(1, dt * 0.9);
     var leg = 17 * amp * Math.sin(phase), shoving = mode === "push" || mode === "stroke";
     run.style.transform = "translateX(" + ex.toFixed(1) + "px)";
     flip.style.transform = "scaleX(" + face + ")";
@@ -1417,12 +1421,15 @@ document.addEventListener('click', function (e) {
     legB.style.transform = "rotate(" + (-leg).toFixed(1) + "deg)";
     mound.style.visibility = shoving ? "visible" : "hidden";
     mound.style.transform = "translateX(" + mx.toFixed(1) + "px) scale(" + size.toFixed(2) + ")";
-    pile.style.transform = "scale(" + (1 + 0.3 * bump).toFixed(3) + ")";
+    var wide = grow * (1 + 0.1 * bump);                      // grows up and to the left, so it never covers the button
+    pile.style.transform = "translateX(" + (pileW * (1 - wide)).toFixed(1) + "px) scale(" + wide.toFixed(3) + ", " + (grow * (1 - 0.08 * bump)).toFixed(3) + ")";
     if (!document.hidden) requestAnimationFrame(frame);
   }
   measure();
   bar.classList.add("elf-on");
   if (window.ResizeObserver) new ResizeObserver(measure).observe(bar); else addEventListener("resize", measure);
+  addEventListener("load", measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);   // the button moves once the web font arrives
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { last = 0; requestAnimationFrame(frame); } });
   requestAnimationFrame(frame);
 })();
