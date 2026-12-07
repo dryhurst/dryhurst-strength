@@ -282,8 +282,7 @@ h1.label { line-height: 1.35; text-wrap: balance; }
 /* The elf shovels snow from the left tree to a pile at the right tree, then walks back. A script drives it. */
 .notice { --elf-h: 28px; }
 .notice .wrap { padding-bottom: 16px; }
-.notice .clump { width: calc(var(--elf-h) * .17); height: calc(var(--elf-h) * .17); border-radius: 50%; background: #fff; }
-.notice .pile, .notice .mound, .notice .clump, .elf-run { position: absolute; bottom: 0; left: 0; z-index: 2; pointer-events: none; visibility: hidden; }
+.notice .pile, .notice .mound, .elf-run { position: absolute; bottom: 0; left: 0; z-index: 2; pointer-events: none; visibility: hidden; }
 .notice.elf-on .pile, .notice.elf-on .elf-run { visibility: visible; }
 .notice .pile { height: calc(var(--elf-h) * .62); width: calc(var(--elf-h) * 1.05); transform-origin: 50% 100%; }
 .notice .mound { height: calc(var(--elf-h) * .25); width: calc(var(--elf-h) * .55); transform-origin: 0 100%; }
@@ -637,7 +636,6 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
   <canvas aria-hidden="true"></canvas>
   <svg class="pile" viewBox="0 0 34 20" aria-hidden="true"><path fill="#fff" d="M0 20q5-15 15-18 12 2 19 18z"/></svg>
   <svg class="mound" viewBox="0 0 22 10" aria-hidden="true"><path fill="#fff" d="M0 10q3-9 10-10 8 2 12 10z"/></svg>
-  <i class="clump" aria-hidden="true"></i>
   <div class="elf-run" aria-hidden="true">
     <svg class="elf" viewBox="0 0 66 40">
       <g class="flip"><g class="bob">
@@ -653,7 +651,6 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
         <g class="dig">
           <path d="M27 22l13 13" stroke="#6b4423" stroke-width="1.5" stroke-linecap="round"/>
           <path fill="#dfe6ea" stroke="#8b979e" stroke-width=".4" d="M38 33.200l5 1.8-1.8 4.2-5.2-2z"/>
-          <ellipse class="load" cx="39.6" cy="34.6" rx="3.4" ry="2" fill="#fff" opacity="0"/>
           <path d="M25 24.5l7 3.5" stroke="#1d5a36" stroke-width="2.8" stroke-linecap="round"/>
           <circle cx="32.3" cy="28" r="1.5" fill="#f2c9a0"/>
         </g>
@@ -1324,103 +1321,79 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 <script>
-// The banner elf. He shovels a heap of snow from the left tree to the pile at the right tree: dig in, lift,
-// throw it ahead, walk up to where it landed, and go again. Now and then he just leans in and pushes it.
+// The banner elf. He shovels a heap of snow along the ground from the left tree to the pile at the right tree.
+// Each stroke: blade down behind the heap, drive it forward a few steps, stand up, draw the shovel back, go again.
+// Now and then he just leans in and ploughs it along. The snow never leaves the ground.
 // Then he shoulders the shovel and walks back. Skipped for visitors who ask for reduced motion.
 (function () {
   var bar = document.querySelector(".notice"), run = bar && bar.querySelector(".elf-run");
   if (!run || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   function q(sel) { return bar.querySelector(sel); }
-  var flip = q(".elf .flip"), body = q(".elf .bob"), dig = q(".elf .dig"), load = q(".elf .load");
-  var legA = q(".elf .leg.a"), legB = q(".elf .leg.b"), mound = q(".mound"), clump = q(".clump"), pile = q(".pile");
+  var flip = q(".elf .flip"), body = q(".elf .bob"), dig = q(".elf .dig");
+  var legA = q(".elf .leg.a"), legB = q(".elf .leg.b"), mound = q(".mound"), pile = q(".pile");
   var trees = bar.querySelectorAll(".cheer .tree");
-  if (!flip || !load || !mound || !clump || !pile || trees.length < 2) return;
-  var k = 1, x0 = 0, pileL = 0, pileW = 0, ex = 0, mx = 0, mode = "rest", t = 0, wait = 0.5, pushT = 0;
+  if (!flip || !mound || !pile || trees.length < 2) return;
+  var k = 1, x0 = 0, pileL = 0, ex = 0, mx = 0, mode = "rest", t = 0, wait = 0.5, strokes = 3, pushT = 0, len = 1.5;
   var phase = 0, amp = 0, rot = 8, tx = 0, lean = 0, face = 1, bump = 0, last = 0;
-  var heap = 0, heapTo = 0, onBlade = 0, thrown = false, last1 = false;
-  var fly = { on: false, t: 0, x0: 0, y0: 0, x1: 0, h: 0, last: false };
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function measure() {
     var b = bar.getBoundingClientRect(), l = trees[0].getBoundingClientRect(), r = trees[trees.length - 1].getBoundingClientRect();
     k = run.clientHeight / 40;
-    pileW = run.clientHeight * 1.05;
     x0 = l.left - b.left + l.width / 2 - 24 * k;
-    pileL = r.left - b.left + r.width / 2 - pileW / 2;
+    pileL = r.left - b.left + r.width / 2 - run.clientHeight * 1.05 / 2;
     pile.style.left = pileL.toFixed(1) + "px";
   }
+  function nextStrokes() { strokes = Math.round(rnd(2, 5)); t = 0; len = rnd(1.35, 1.7); }
   function frame(now) {
     var dt = Math.min((now - last) / 1000 || 0, 0.05); last = now;
-    var moved = 0, wantRot = 8, wantTx = 0, wantLean = 0, quick = 9, d;
-    var prog = Math.min(1, Math.max(0, (mx - x0) / Math.max(1, pileL - x0))), full = 0.45 + 0.55 * prog, heapW = 22 * k;
+    var moved = 0, wantRot = 9, wantTx = 0, wantLean = 0, quick = 9, d, u;
+    var prog = Math.min(1, Math.max(0, (mx - x0) / Math.max(1, pileL - x0))), size = 0.4 + 0.6 * prog;
     if (mode === "rest") {
       wait -= dt;
-      if (wait <= 0) { ex = x0; mx = ex + 38 * k; face = 1; heap = 0; heapTo = 0.45; t = 0; thrown = false; mode = "scoop"; }
-    } else if (mode === "scoop") {
-      t += dt / 1.35;
-      if (t < 0.24) {                                   // bend and drive the blade under the heap
-        wantRot = 15; wantTx = 3; wantLean = 13; quick = 13;
-        heapTo = full * (1 - t / 0.24); onBlade = t / 0.24;
-      } else if (t < 0.5) {                             // straighten up with a full shovel
-        wantRot = -34; wantTx = 0; wantLean = -3; quick = 7; heapTo = 0; onBlade = 1;
-      } else if (t < 0.66) {                            // swing and let it go
-        wantRot = -70; wantLean = -7; quick = 20;
-        if (!thrown && t > 0.55) {
-          thrown = true; onBlade = 0;
-          var reach = ex + 40 * k + rnd(46, 66);
-          fly.last = reach + heapW >= pileL;
-          fly.x1 = fly.last ? pileL + pileW * 0.42 : reach;
-          fly.x0 = ex + 43 * k; fly.y0 = 19 * k; fly.h = rnd(9, 15); fly.t = 0; fly.on = true;
-        }
-      } else { wantRot = 8; wantLean = 0; quick = 7; }  // follow through and settle
-      if (t >= 1) { t = 0; thrown = false; mode = last1 ? "done" : "walk"; }
-    } else if (mode === "walk") {                       // walk up to where the snow landed
-      d = Math.min(Math.max(mx - 37 * k - ex, 0), 36 * dt); ex += d; moved = d;
-      if (d === 0 && !fly.on) {
-        if (Math.random() < 0.28) { mode = "push"; pushT = rnd(1.4, 3); } else { mode = "scoop"; t = 0; }
+      if (wait <= 0) { ex = x0; mx = ex + 38 * k; face = 1; tx = -4; mode = "stroke"; nextStrokes(); }
+    } else if (mode === "stroke") {
+      t += dt / len;
+      if (t < 0.62) {                                   // drive: blade on the ground, legs and arms push the heap along
+        u = t / 0.62;
+        d = 42 * Math.sin(Math.PI * u) * dt; ex += d; moved = d;
+        wantTx = -4 + 10 * u; wantRot = 10; wantLean = 4 + 8 * Math.sin(Math.PI * u); quick = 18;
+        if (ex + (40 + tx) * k > mx) mx = ex + (40 + tx) * k;
+      } else {                                          // stand up, ease the blade back off the heap, take up the slack
+        wantTx = -4; wantRot = 4; wantLean = 0; quick = 6;
+        d = Math.min(Math.max(mx - (40 + tx) * k - ex, 0), 22 * dt); ex += d; moved = d;
       }
-    } else if (mode === "push") {                       // lean in and plough it along
-      d = 30 * dt; ex += d; moved = d; wantRot = 10; wantLean = 7;
-      if (ex + 41 * k > mx) mx = ex + 41 * k;
+      if (t >= 1) {
+        t = 0; len = rnd(1.35, 1.7);
+        if (--strokes <= 0) { if (Math.random() < 0.55) { mode = "push"; pushT = rnd(1.6, 3.4); } else nextStrokes(); }
+      }
+    } else if (mode === "push") {                       // lean in and plough it along without stopping
+      d = 28 * dt; ex += d; moved = d; wantTx = 2; wantRot = 10; wantLean = 8;
+      if (ex + (40 + tx) * k > mx) mx = ex + (40 + tx) * k;
       pushT -= dt;
-      if (mx + heapW * full * 0.55 >= pileL + 3 * k) { heapTo = 0; heap = 0; bump = 1; last1 = true; mode = "done"; t = 0; }
-      else if (pushT <= 0) { mode = "scoop"; t = 0; }
-    } else if (mode === "done") {                       // a breather, then turn for home
-      t += dt;
-      if (t > 0.9) { mode = "back"; face = -1; last1 = false; }
+      if (pushT <= 0) { mode = "stroke"; nextStrokes(); }
+    } else if (mode === "done") {                       // pat it onto the pile, take a breather
+      t += dt; wantRot = t < 0.35 ? 14 : 6; wantTx = t < 0.35 ? 5 : 0;
+      if (t > 1.1) { mode = "back"; face = -1; }
     } else if (mode === "back") {                       // shovel over the shoulder, walk home
       d = 44 * dt; ex -= d; moved = d; wantRot = -78;
       if (ex <= x0) { ex = x0; mode = "rest"; wait = 0.7; face = 1; }
     }
-    if (fly.on) {                                       // the thrown snow, on its arc
-      fly.t += dt / 0.55;
-      if (fly.t >= 1) {
-        fly.on = false;
-        if (fly.last) { bump = 1; last1 = true; } else { mx = fly.x1 - heapW * full / 2; heap = 0.15; heapTo = full; }
-      }
-    }
+    if ((mode === "push" || mode === "stroke") && mx + 22 * k * size * 0.55 >= pileL + 3 * k) { mode = "done"; t = 0; bump = 1; }
     rot += (wantRot - rot) * Math.min(1, dt * quick);
     tx += (wantTx - tx) * Math.min(1, dt * quick);
     lean += (wantLean - lean) * Math.min(1, dt * 8);
-    heap += (heapTo - heap) * Math.min(1, dt * 14);
-    if (mode === "push" || mode === "walk") heapTo = full;
-    amp += ((moved > 0 ? 1 : 0) - amp) * Math.min(1, dt * 10);
+    amp += ((moved > 0.02 ? 1 : 0) - amp) * Math.min(1, dt * 10);
     phase += moved * 0.28;
     bump *= Math.exp(-dt / 5);
-    var leg = 17 * amp * Math.sin(phase);
+    var leg = 17 * amp * Math.sin(phase), shoving = mode === "push" || mode === "stroke";
     run.style.transform = "translateX(" + ex.toFixed(1) + "px)";
     flip.style.transform = "scaleX(" + face + ")";
     body.style.transform = "rotate(" + lean.toFixed(1) + "deg) translateY(" + (-0.7 * amp * Math.abs(Math.sin(phase))).toFixed(2) + "px)";
     dig.style.transform = "translate(" + tx.toFixed(1) + "px, 0) rotate(" + rot.toFixed(1) + "deg)";
-    load.setAttribute("opacity", onBlade > 0.5 ? 1 : 0);
     legA.style.transform = "rotate(" + leg.toFixed(1) + "deg)";
     legB.style.transform = "rotate(" + (-leg).toFixed(1) + "deg)";
-    mound.style.visibility = heap > 0.04 && (mode === "scoop" || mode === "walk" || mode === "push") ? "visible" : "hidden";
-    mound.style.transform = "translateX(" + mx.toFixed(1) + "px) scale(" + heap.toFixed(2) + ")";
-    if (fly.on) {
-      var u = fly.t, cx = fly.x0 + (fly.x1 - fly.x0) * u, cy = fly.y0 * (1 - u) + fly.h * 4 * u * (1 - u);
-      clump.style.visibility = "visible";
-      clump.style.transform = "translate(" + cx.toFixed(1) + "px, " + (-cy).toFixed(1) + "px)";
-    } else clump.style.visibility = "hidden";
+    mound.style.visibility = shoving ? "visible" : "hidden";
+    mound.style.transform = "translateX(" + mx.toFixed(1) + "px) scale(" + size.toFixed(2) + ")";
     pile.style.transform = "scale(" + (1 + 0.3 * bump).toFixed(3) + ")";
     if (!document.hidden) requestAnimationFrame(frame);
   }
