@@ -279,6 +279,28 @@ h1.label { line-height: 1.35; text-wrap: balance; }
 .cheer.right { margin-right: 0; margin-left: auto; }
 .cheer .tree { width: 30px; height: 34px; }
 .cheer .flake { width: 20px; height: 20px; }
+.cheer .elf-room { display: block; width: 62px; height: 1px; }
+.notice .elf {
+  position: absolute; bottom: 0; width: 66px; height: 40px; pointer-events: none; overflow: visible;
+  left: calc(max(0px, (100% - var(--max)) / 2) + var(--gutter) + 36px);
+}
+.elf .body { transform-origin: 24px 40px; animation: elf-lean 2.6s ease-in-out infinite; }
+.elf .dig { transform-origin: 26px 25px; animation: elf-dig 2.6s ease-in-out infinite; }
+.elf .load { animation: elf-load 2.6s linear infinite; }
+.elf .clump { animation: elf-toss 2.6s linear infinite; }
+.elf .pile { transform-origin: 55px 40px; animation: elf-pile 2.6s ease-out infinite; }
+@keyframes elf-dig { 0%, 100% { transform: rotate(-8deg); } 16% { transform: rotate(9deg) translateX(1.5px); } 30% { transform: rotate(6deg) translateX(3px); } 52% { transform: rotate(-38deg); } 60% { transform: rotate(-52deg); } 76% { transform: rotate(-30deg); } }
+@keyframes elf-lean { 0%, 100% { transform: rotate(0deg); } 16%, 30% { transform: rotate(7deg); } 56% { transform: rotate(-4deg); } 76% { transform: rotate(-1deg); } }
+@keyframes elf-load { 0%, 22% { opacity: 0; } 28%, 58% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes elf-toss {
+  0%, 58% { opacity: 0; transform: translate(0, 0); }
+  59% { opacity: 1; transform: translate(0, 0); }
+  66% { opacity: 1; transform: translate(6px, -5px); }
+  72% { opacity: 1; transform: translate(10px, -2px); }
+  78% { opacity: 1; transform: translate(13px, 6px); }
+  80%, 100% { opacity: 0; transform: translate(13px, 7px); }
+}
+@keyframes elf-pile { 0%, 77%, 100% { transform: scale(1); } 82% { transform: scale(1.05, .93); } 90% { transform: scale(.98, 1.04); } }
 .stage { position: relative; }
 
 /* Header */
@@ -574,6 +596,9 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
   .notice p { font-size: .92rem; letter-spacing: .08em; }
   .notice a { font-size: .92rem; padding: .5em .9em .42em; }
   .cheer .flake { display: none; }
+  .cheer:not(.right) .tree { display: none; }
+  .cheer .elf-room { width: 44px; }
+  .notice .elf { left: 8px; width: 50px; height: 30px; }
   .cheer .tree { width: 22px; height: 25px; }
   .notice .wrap { padding-left: 12px; padding-right: 12px; gap: 10px; }
   nav.links a:not(.btn) { display: none; }
@@ -609,6 +634,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .elf * { animation: none !important; }
   * { transition: none !important; }
 }
 </style>
@@ -618,11 +644,34 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 <aside class="notice" aria-label="Availability">
   <canvas aria-hidden="true"></canvas>
   <div class="wrap">
-    <span class="cheer" aria-hidden="true"><svg class="tree" viewBox="0 0 28 32"><path fill="#1d5a36" d="M14 3l7 10h-3.5l6.500 9h-4.500l6.500 7H2l6.500-7H4l6.500-9H7z"/><rect x="12" y="29" width="4" height="3" fill="#4a2f1a"/><path fill="#fff" d="M14 0l1 2.200 2.400.3-1.800 1.600.5 2.400L14 5.300l-2.100 1.200.5-2.400-1.800-1.600 2.400-.3z"/><circle cx="11" cy="18" r="1.400" fill="#c22b2b"/><circle cx="17" cy="24" r="1.400" fill="#c22b2b"/><circle cx="15.500" cy="14" r="1.200" fill="#fff"/><circle cx="9" cy="25.500" r="1.200" fill="#fff"/></svg><svg class="flake" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"><path d="M12 2v20M3.300 7l17.400 10M3.300 17L20.700 7M12 5.500l-2.200-2M12 5.500l2.200-2M12 18.500l-2.200 2M12 18.500l2.200 2"/></svg></span>
+    <span class="cheer" aria-hidden="true"><svg class="tree" viewBox="0 0 28 32"><path fill="#1d5a36" d="M14 3l7 10h-3.5l6.500 9h-4.500l6.500 7H2l6.500-7H4l6.500-9H7z"/><rect x="12" y="29" width="4" height="3" fill="#4a2f1a"/><path fill="#fff" d="M14 0l1 2.200 2.400.3-1.800 1.600.5 2.400L14 5.300l-2.100 1.200.5-2.400-1.800-1.600 2.400-.3z"/><circle cx="11" cy="18" r="1.400" fill="#c22b2b"/><circle cx="17" cy="24" r="1.400" fill="#c22b2b"/><circle cx="15.500" cy="14" r="1.200" fill="#fff"/><circle cx="9" cy="25.500" r="1.200" fill="#fff"/></svg><i class="elf-room"></i></span>
     <p>Act now. Only three new client spots are open. Get them before the New Year rush.</p>
     <a href="#apply-form">Apply now</a>
     <span class="cheer right" aria-hidden="true"><svg class="flake" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"><path d="M12 2v20M3.300 7l17.400 10M3.300 17L20.700 7M12 5.500l-2.200-2M12 5.500l2.200-2M12 18.500l-2.200 2M12 18.500l2.200 2"/></svg><svg class="tree" viewBox="0 0 28 32"><path fill="#1d5a36" d="M14 3l7 10h-3.5l6.500 9h-4.500l6.500 7H2l6.500-7H4l6.500-9H7z"/><rect x="12" y="29" width="4" height="3" fill="#4a2f1a"/><path fill="#fff" d="M14 0l1 2.200 2.400.3-1.800 1.600.5 2.400L14 5.300l-2.100 1.200.5-2.400-1.800-1.600 2.400-.3z"/><circle cx="11" cy="18" r="1.400" fill="#c22b2b"/><circle cx="17" cy="24" r="1.400" fill="#c22b2b"/><circle cx="15.500" cy="14" r="1.200" fill="#fff"/><circle cx="9" cy="25.500" r="1.200" fill="#fff"/></svg></span>
   </div>
+  <svg class="elf" viewBox="0 0 66 40" aria-hidden="true">
+    <path class="pile" fill="#fff" d="M43 40q4-10 12-12 8 1 11 12z"/>
+    <path fill="#fff" d="M32 40q5-4 11 0z"/>
+    <circle class="clump" cx="43" cy="21" r="2.2" fill="#fff"/>
+    <g class="body">
+      <ellipse cx="21.5" cy="39" rx="3.2" ry="1.4" fill="#3b2412"/><ellipse cx="27.5" cy="39" rx="3.2" ry="1.4" fill="#3b2412"/>
+      <rect x="20" y="32" width="2.6" height="6.5" fill="#c22b2b"/><rect x="26" y="32" width="2.6" height="6.5" fill="#c22b2b"/>
+      <rect x="18" y="21.5" width="12.5" height="12" rx="3" fill="#1d5a36"/>
+      <rect x="18" y="28.5" width="12.5" height="2.2" fill="#16110b"/><rect x="23" y="28.2" width="2.8" height="2.8" fill="#f0c24a"/>
+      <path fill="#f2c9a0" d="M20 15.500l-3.6-1.8 2.9 4.300z"/>
+      <circle cx="24.5" cy="17" r="5" fill="#f2c9a0"/>
+      <circle cx="26.8" cy="16.6" r=".7" fill="#16110b"/><path d="M26 19.300q1.3.9 2.5-.2" fill="none" stroke="#16110b" stroke-width=".6" stroke-linecap="round"/>
+      <path fill="#c22b2b" d="M19.2 14q.8-10-5.2-8.6 8-3.4 16 8.600z"/>
+      <rect x="18.5" y="12.8" width="12" height="2.4" rx="1.2" fill="#fff"/><circle cx="13.8" cy="5.6" r="2" fill="#fff"/>
+      <g class="dig">
+        <path d="M27 22l13 13" stroke="#6b4423" stroke-width="1.5" stroke-linecap="round"/>
+        <path fill="#dfe6ea" stroke="#8b979e" stroke-width=".4" d="M38 33.200l5 1.8-1.8 4.2-5.2-2z"/>
+        <ellipse class="load" cx="39.6" cy="35" rx="3" ry="1.7" fill="#fff"/>
+        <path d="M25 24.500l7 3.5" stroke="#1d5a36" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="32.3" cy="28" r="1.5" fill="#f2c9a0"/>
+      </g>
+    </g>
+  </svg>
 </aside>
 
 <div class="stage">
@@ -869,7 +918,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
     <form class="apply-form" id="apply-form" method="POST" enctype="multipart/form-data" novalidate>
       <div class="field">
         <label for="f-name">Your name</label>
-        <input id="f-name" name="Name" type="text" autocomplete="name" placeholder="Jane Smith" required>
+        <input id="f-name" name="Name" type="text" autocomplete="name" placeholder="John Smith" required>
       </div>
       <div class="field">
         <label for="f-phone">Your phone number</label>
@@ -877,7 +926,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
       </div>
       <div class="field">
         <label for="f-email">Your email</label>
-        <input id="f-email" name="Email" type="email" autocomplete="email" inputmode="email" placeholder="jane@example.com" required>
+        <input id="f-email" name="Email" type="email" autocomplete="email" inputmode="email" placeholder="john@example.com" required>
       </div>
       <div class="field">
         <label for="f-town">Where you live</label>
