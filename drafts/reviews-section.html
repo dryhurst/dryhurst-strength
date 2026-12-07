@@ -1,0 +1,77 @@
+<!-- DRAFT: client results section. Every review and figure below is a made-up placeholder for layout practice.
+     Do not publish until each card is replaced with a real client's words, numbers, and photos, used with their permission. -->
+<style>
+.proof .sample-note { font-family: var(--display); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 1rem; color: #16110b; background: var(--ember); padding: .5em .9em; justify-self: start; }
+.proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); }
+.proof-card { position: relative; background: var(--wall-2); border: 1px solid var(--line); border-top: 4px solid var(--ember); display: grid; align-content: start; }
+.proof-card .tag { position: absolute; top: 12px; right: -6px; z-index: 1; background: var(--bone); color: #16110b; font-family: var(--display); font-weight: 800; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; padding: .3em .7em; }
+.proof-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); }
+.proof-photos figure { margin: 0; position: relative; aspect-ratio: 3 / 4; background: #0e1215; display: grid; place-items: center; overflow: hidden; }
+.proof-photos img { width: 100%; height: 100%; object-fit: cover; }
+.proof-photos svg { width: 46%; opacity: .22; fill: var(--mute); }
+.proof-photos figure.after svg { fill: var(--ember); opacity: .4; }
+.proof-photos figcaption { position: absolute; left: 0; bottom: 0; background: rgba(11,14,17,.85); font-family: var(--display); font-weight: 800; font-size: .9rem; letter-spacing: .16em; text-transform: uppercase; padding: .35em .7em; }
+.proof-photos figure.after figcaption { color: var(--ember); }
+.proof-body { padding: clamp(18px, 2vw, 26px); display: grid; gap: 14px; }
+.proof-body h3 { font-family: var(--display); font-weight: 800; font-size: 1.7rem; letter-spacing: .04em; text-transform: uppercase; line-height: 1; margin: 0; }
+.proof-body .who { font-family: var(--display); font-weight: 600; font-size: .95rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); margin: 0; }
+.proof-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.proof-stats li { border: 1px solid var(--line); padding: .3em .7em; font-family: var(--display); font-weight: 800; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; }
+.proof-stats b { color: var(--ember); font-weight: 800; }
+.proof-body blockquote { margin: 0; color: var(--bone); font-size: 1.08rem; line-height: 1.5; }
+@media (max-width: 920px) { .proof-grid { grid-template-columns: 1fr; max-width: 520px; } }
+</style>
+<section class="proof" id="results" aria-labelledby="results-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">Results</p>
+      <h2 id="results-h">What the work does</h2>
+      <p class="sample-note">Sample layout. These are placeholder reviews, not real clients.</p>
+    </div>
+    <div class="proof-grid">
+
+      <article class="proof-card">
+        <span class="tag">Sample</span>
+        <div class="proof-photos">
+          <figure><svg viewBox="0 0 64 80" aria-hidden="true"><circle cx="32" cy="16" r="11"/><path d="M10 80V52c0-12 9-20 22-20s22 8 22 20v28z"/></svg><figcaption>Before</figcaption></figure>
+          <figure class="after"><svg viewBox="0 0 64 80" aria-hidden="true"><circle cx="32" cy="16" r="11"/><path d="M8 80V50c0-11 10-18 24-18s24 7 24 18v30l-9 0-3-22-4 22H24l-4-22-3 22z"/></svg><figcaption>After 9 months</figcaption></figure>
+        </div>
+        <div class="proof-body">
+          <h3>Mark T.</h3>
+          <p class="who">Age 52, Oak Park</p>
+          <ul class="proof-stats"><li><b>31 lb</b> lost</li><li>Deadlift <b>135 to 315 lb</b></li></ul>
+          <blockquote>"I had not lifted since college and my back hurt every morning. Nine months in, I am lighter than I was at 40 and I pick up my grandkids without thinking about it. Nobody sugar-coated what it would take, and that is why it worked."</blockquote>
+        </div>
+      </article>
+
+      <article class="proof-card">
+        <span class="tag">Sample</span>
+        <div class="proof-photos">
+          <figure><svg viewBox="0 0 64 80" aria-hidden="true"><circle cx="32" cy="16" r="11"/><path d="M12 80V52c0-12 8-20 20-20s20 8 20 20v28z"/></svg><figcaption>Before</figcaption></figure>
+          <figure class="after"><svg viewBox="0 0 64 80" aria-hidden="true"><circle cx="32" cy="16" r="11"/><path d="M12 80V50c0-11 8-18 20-18s20 7 20 18v30l-8 0-2-22-4 22H26l-4-22-2 22z"/></svg><figcaption>After 12 months</figcaption></figure>
+        </div>
+        <div class="proof-body">
+          <h3>Karen D.</h3>
+          <p class="who">Age 47, River Forest</p>
+          <ul class="proof-stats"><li><b>24 lb</b> lost</li><li><b>4 in</b> off the waist</li><li>First <b>pull-up</b></li></ul>
+          <blockquote>"I came in wanting to lose weight before my daughter's wedding. I stayed because I sleep through the night now and I stopped bargaining with myself about food. The scale was the least interesting thing that changed."</blockquote>
+        </div>
+      </article>
+
+      <article class="proof-card">
+        <span class="tag">Sample</span>
+        <div class="proof-photos">
+          <figure><svg viewBox="0 0 64 80" aria-hidden="true"><circle cx="32" cy="16" r="11"/><path d="M10 80V52c0-12 9-20 22-20s22 8 22 20v28z"/></svg><figcaption>Before</figcaption></figure>
+          <figure class="after"><svg viewBox="0 0 64 80" aria-hidden="true"><circle cx="32" cy="16" r="11"/><path d="M8 80V50c0-11 10-18 24-18s24 7 24 18v30l-9 0-3-22-4 22H24l-4-22-3 22z"/></svg><figcaption>After 6 months</figcaption></figure>
+        </div>
+        <div class="proof-body">
+          <h3>James R.</h3>
+          <p class="who">Age 61, Forest Park</p>
+          <ul class="proof-stats"><li><b>18 lb</b> lost</li><li><b>9 lb</b> of muscle gained</li><li>Squat <b>95 to 225 lb</b></li></ul>
+          <blockquote>"My doctor told me to get stronger or get used to slowing down. Six months later my labs are the best they have been in ten years, and I am squatting more than I did in my thirties. Straight talk, a clear plan, and no wasted sessions."</blockquote>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
