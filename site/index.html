@@ -1404,5 +1404,52 @@ document.addEventListener('click', function (e) {
   requestAnimationFrame(frame);
 })();
 </script>
+<script>
+// Sleigh bells on the banner's Apply now button: "ching-ching" the first time a mouse moves over it,
+// then once more on a random later pass, and never again on this visit. The sound is made here, with no audio file.
+(function () {
+  var btn = document.querySelector(".notice a"), AC = window.AudioContext || window.webkitAudioContext;
+  if (!btn || !AC) return;
+  var ctx = null, plays = 0, busy = false;
+  function ching(at, level) {
+    var out = ctx.createGain();
+    out.gain.setValueAtTime(0.0001, at);
+    out.gain.exponentialRampToValueAtTime(level, at + 0.006);
+    out.gain.exponentialRampToValueAtTime(0.0001, at + 0.42);
+    out.connect(ctx.destination);
+    [2640, 3530, 4190, 5290, 6280, 7460].forEach(function (f, i) {     // the ring of several small bells
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = i % 2 ? "triangle" : "sine";
+      o.frequency.value = f * (0.985 + Math.random() * 0.03);
+      g.gain.value = 0.9 / (1 + i * 0.5);
+      o.connect(g); g.connect(out); o.start(at); o.stop(at + 0.45);
+    });
+    var n = Math.floor(ctx.sampleRate * 0.05), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (var j = 0; j < n; j++) d[j] = (Math.random() * 2 - 1) * (1 - j / n);   // the short metal rattle at the start
+    var src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), ng = ctx.createGain();
+    src.buffer = buf; hp.type = "highpass"; hp.frequency.value = 5200; ng.gain.value = 0.5;
+    src.connect(hp); hp.connect(ng); ng.connect(out); src.start(at);
+  }
+  function ring() {
+    var now = ctx.currentTime + 0.02;
+    ching(now, 0.075); ching(now + 0.19, 0.095);
+    plays++;
+  }
+  function tryRing() {
+    if (busy) return;
+    if (!ctx) { try { ctx = new AC(); } catch (err) { return; } }
+    if (ctx.state === "running") { ring(); return; }
+    busy = true;                                   // browsers hold sound back until the visitor has clicked or pressed a key
+    var p = ctx.resume();
+    if (p && p.then) p.then(function () { busy = false; if (ctx.state === "running" && btn.matches(":hover")) ring(); }, function () { busy = false; });
+    setTimeout(function () { busy = false; }, 400);
+  }
+  btn.addEventListener("pointerenter", function (e) {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    if (plays === 0) tryRing();
+    else if (plays === 1 && Math.random() < 0.2) tryRing();
+  });
+})();
+</script>
 </body>
 </html>
