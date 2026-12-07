@@ -503,6 +503,7 @@ details p { color: var(--mute); padding: 0 0 24px; max-width: 36em; }
   border: 1px solid var(--line); border-radius: 0; padding: .7em .8em; min-height: 3.1em;
 }
 .apply-form textarea { resize: vertical; line-height: 1.45; }
+.apply-form ::placeholder { color: var(--mute); opacity: .6; }
 .apply-form input:focus-visible, .apply-form select:focus-visible, .apply-form textarea:focus-visible { outline: 2px solid var(--ember); outline-offset: 0; border-color: var(--ember); }
 .apply-form .bad { border-color: #e2674f; }
 .checks { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -868,15 +869,15 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
     <form class="apply-form" id="apply-form" method="POST" enctype="multipart/form-data" novalidate>
       <div class="field">
         <label for="f-name">Your name</label>
-        <input id="f-name" name="Name" type="text" autocomplete="name" required>
+        <input id="f-name" name="Name" type="text" autocomplete="name" placeholder="Jane Smith" required>
       </div>
       <div class="field">
         <label for="f-phone">Your phone number</label>
-        <input id="f-phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        <input id="f-phone" name="Phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="708-555-0123" maxlength="14" required>
       </div>
       <div class="field">
         <label for="f-email">Your email</label>
-        <input id="f-email" name="Email" type="email" autocomplete="email" inputmode="email" required>
+        <input id="f-email" name="Email" type="email" autocomplete="email" inputmode="email" placeholder="jane@example.com" required>
       </div>
       <div class="field">
         <label for="f-town">Where you live</label>
@@ -890,7 +891,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
       <div class="trio wide">
         <div class="field">
           <label for="f-age">Age</label>
-          <input id="f-age" name="Age" type="number" inputmode="numeric" min="18" max="100" step="1">
+          <input id="f-age" name="Age" type="number" inputmode="numeric" min="18" max="100" step="1" placeholder="42">
         </div>
         <div class="field">
           <label for="f-height">Height</label>
@@ -898,7 +899,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
         </div>
         <div class="field">
           <label for="f-weight">Weight</label>
-          <input id="f-weight" name="Weight (lb)" type="number" placeholder="lb" inputmode="decimal" min="50" max="700" step="1">
+          <input id="f-weight" name="Weight (lb)" type="number" placeholder="185 lb" inputmode="decimal" min="50" max="700" step="1">
         </div>
         <div class="field">
           <label for="f-sex">Sex</label>
@@ -932,7 +933,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
       </fieldset>
       <div class="field wide">
         <label for="f-goal">What do you want to change, and what has been in the way?</label>
-        <textarea id="f-goal" name="Goal" rows="5" required></textarea>
+        <textarea id="f-goal" name="Goal" rows="5" placeholder="I want to lose 25 lb and get strong enough to keep up with my kids. Work travel and late dinners keep knocking me off course." required></textarea>
         <p class="hint">Keep medical details out of this box. If you want to share them, use the optional hormone health questionnaire further down.</p>
       </div>
       <div class="field wide">
@@ -1140,17 +1141,40 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
   })();
   hqConsent.addEventListener('change', function () { hqFields.hidden = !hqConsent.checked; });
 
+  // Phone: formats as 708-555-0123 while typing, and drops a leading +1 or 1.
+  var phone = document.getElementById('f-phone');
+  function phoneDigits(v) { return v.replace(/\D/g, '').replace(/^1+/, '').slice(0, 10); }
+  function phoneFormat(d) {
+    return d.length > 6 ? d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;
+  }
+  function phoneFix() {
+    var caret = phone.selectionStart, atEnd = caret === null || caret >= phone.value.length;
+    var before = atEnd ? 0 : phoneDigits(phone.value.slice(0, caret)).length;
+    var out = phoneFormat(phoneDigits(phone.value));
+    if (out === phone.value) return;
+    phone.value = out;
+    if (atEnd) return;
+    var pos = 0, seen = 0;
+    while (pos < out.length && seen < before) { if (/\d/.test(out.charAt(pos))) seen++; pos++; }
+    try { phone.setSelectionRange(pos, pos); } catch (err) {}
+  }
+  phone.addEventListener('input', phoneFix);
+  phone.addEventListener('change', phoneFix);
+  phone.addEventListener('blur', phoneFix);
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    phoneFix();
     var ok = true, first = null;
     ['f-name', 'f-phone', 'f-email', 'f-goal'].forEach(function (id) {
       var el = document.getElementById(id), empty = !el.value.trim();
       if (id === 'f-email' && !empty) empty = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim());
+      if (id === 'f-phone' && !empty) empty = phoneDigits(el.value).length !== 10;
       el.classList.toggle('bad', empty);
       if (empty) { ok = false; first = first || el; }
     });
     if (!ok) {
-      status.textContent = 'Please add your name, your phone number, a valid email, and what you want to change.';
+      status.textContent = 'Please add your name, a 10-digit phone number, a valid email, and what you want to change.';
       first.focus();
       return;
     }
