@@ -279,7 +279,7 @@ h1.label { line-height: 1.35; text-wrap: balance; }
 .cheer.right { margin-right: 0; margin-left: auto; }
 .cheer .tree { width: 30px; height: 34px; }
 .cheer .flake { width: 20px; height: 20px; }
-/* The elf shovels snow from the left tree to a pile at the right tree, then walks back. A script drives it. */
+/* The elf shovels snow from the left tree to a pile just left of the Apply now button, then walks back. A script drives it. */
 .notice { --elf-h: 28px; }
 .notice .wrap { padding-bottom: 16px; }
 .notice .pile, .notice .mound, .elf-run { position: absolute; bottom: 0; left: 0; z-index: 2; pointer-events: none; visibility: hidden; }
@@ -1321,7 +1321,7 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 <script>
-// The banner elf. He shovels a heap of snow along the ground from the left tree to the pile at the right tree.
+// The banner elf. He shovels a heap of snow along the ground from the left tree to a pile just left of the Apply now button.
 // Each stroke: blade down behind the heap, drive it forward a few steps, stand up, draw the shovel back, go again.
 // Now and then he just leans in and ploughs it along. The snow never leaves the ground.
 // Then he shoulders the shovel and walks back. Skipped for visitors who ask for reduced motion.
@@ -1337,10 +1337,10 @@ document.addEventListener('click', function (e) {
   var phase = 0, amp = 0, rot = 8, tx = 0, lean = 0, face = 1, bump = 0, last = 0;
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function measure() {
-    var b = bar.getBoundingClientRect(), l = trees[0].getBoundingClientRect(), r = trees[trees.length - 1].getBoundingClientRect();
+    var b = bar.getBoundingClientRect(), l = trees[0].getBoundingClientRect(), r = (bar.querySelector(".wrap > a") || trees[trees.length - 1]).getBoundingClientRect();
     k = run.clientHeight / 40;
     x0 = l.left - b.left + l.width / 2 - 24 * k;
-    pileL = r.left - b.left + r.width / 2 - run.clientHeight * 1.05 / 2;
+    pileL = r.left - b.left - run.clientHeight * 1.05 - 8;   // the pile sits just left of the Apply now button
     pile.style.left = pileL.toFixed(1) + "px";
   }
   function nextStrokes() { strokes = Math.round(rnd(2, 5)); t = 0; len = rnd(1.35, 1.7); }
