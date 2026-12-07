@@ -27,13 +27,16 @@ html, body { background: var(--wall); }
 
 /* Back */
 .back .safe { display: grid; grid-template-columns: 1fr auto; column-gap: 0.16in; }
-.back .left { display: flex; flex-direction: column; justify-content: space-between; }
+.back .left { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
 .tag { font-family: var(--display); font-weight: 900; font-size: 19.5pt; line-height: .9; text-transform: uppercase; }
 .tag em { display: block; font-style: normal; color: var(--ember); }
 .rule { width: 0.42in; height: 1.5pt; background: var(--ember); margin: 0.07in 0 0.06in; }
+.does { list-style: none; display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 0.13in; row-gap: 2.8pt; }
+.does li { font-family: var(--display); font-weight: 800; font-size: 6pt; letter-spacing: .1em; text-transform: uppercase; line-height: 1; padding-left: 0.065in; position: relative; white-space: nowrap; }
+.does li::before { content: ""; position: absolute; left: 0; top: 0.5pt; bottom: 0.5pt; width: 1.5pt; background: var(--ember); }
 .info { display: grid; gap: 2.2pt; }
 .info .phone { font-family: var(--display); font-weight: 800; font-size: 15pt; letter-spacing: .04em; line-height: 1; }
-.info .how { font-family: var(--display); font-weight: 600; font-size: 5.8pt; letter-spacing: .24em; text-transform: uppercase; color: var(--ember); }
+.info .how { font-family: var(--display); font-weight: 800; font-size: 8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); }
 .info .web { font-family: var(--display); font-weight: 800; font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; margin-top: 3pt; }
 .info .area { font-family: var(--serif); font-style: italic; font-size: 7.2pt; color: var(--mute); }
 .right { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3.5pt; }
@@ -58,11 +61,19 @@ html, body { background: var(--wall); }
       <div>
         <p class="tag">Get strong. <em>The rest follows.</em></p>
       </div>
+      <ul class="does">
+        <li>Strength training</li>
+        <li>Mindset</li>
+        <li>Nutrition</li>
+        <li>Supplementation</li>
+        <li>Body recomposition</li>
+        <li>Labs and hormone health</li>
+      </ul>
       <div class="info">
-        <p class="how">Call, text, or WhatsApp</p>
+        <p class="how">Call Jonathan</p>
         <p class="phone">708-664-9771</p>
         <p class="web">dryhurststrength.com</p>
-        <p class="area">Strength, nutrition, and mindset. By application.</p>
+        <p class="area">Call, text, or WhatsApp. In person, by application.</p>
       </div>
     </div>
     <div class="right">
