@@ -199,7 +199,7 @@
   --max: 1240px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body {
   margin: 0;
   background: var(--wall);
@@ -257,7 +257,7 @@ h1.label { line-height: 1.35; text-wrap: balance; }
 .btn.ghost:hover { border-color: var(--bone); color: var(--bone); }
 
 /* Announcement banner, above the header */
-.notice { background: var(--ember); color: #16110b; }
+.notice { position: sticky; top: 0; z-index: 20; background: var(--ember); color: #16110b; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
 .notice .wrap {
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 22px;
   padding-top: 10px; padding-bottom: 10px; text-align: center;
@@ -273,6 +273,10 @@ h1.label { line-height: 1.35; text-wrap: balance; }
 }
 .notice a:hover { background: transparent; color: #16110b; }
 .notice a:focus-visible { outline-color: #16110b; }
+.cheer { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.cheer.right { margin-right: 0; margin-left: auto; }
+.cheer .tree { width: 30px; height: 34px; }
+.cheer .flake { width: 20px; height: 20px; }
 .stage { position: relative; }
 
 /* Header */
@@ -557,6 +561,13 @@ footer p { max-width: 44em; background: rgba(217,213,205,.88); padding: 2px 6px;
 footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 
 @media (max-width: 920px) {
+  html { scroll-padding-top: 92px; }
+  .notice .wrap { flex-wrap: nowrap; justify-content: space-between; gap: 14px; padding-top: 8px; padding-bottom: 8px; text-align: left; }
+  .notice p { font-size: .92rem; letter-spacing: .08em; }
+  .notice a { font-size: .92rem; padding: .5em .9em .42em; }
+  .cheer .flake { display: none; }
+  .cheer .tree { width: 22px; height: 25px; }
+  .notice .wrap { padding-left: 12px; padding-right: 12px; gap: 10px; }
   nav.links a:not(.btn) { display: none; }
   .hero .wrap { grid-template-columns: 1fr; }
   .hero-photo {
@@ -598,8 +609,10 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 
 <aside class="notice" aria-label="Availability">
   <div class="wrap">
+    <span class="cheer" aria-hidden="true"><svg class="tree" viewBox="0 0 28 32"><path fill="#1d5a36" d="M14 3l7 10h-3.5l6.500 9h-4.500l6.500 7H2l6.500-7H4l6.500-9H7z"/><rect x="12" y="29" width="4" height="3" fill="#4a2f1a"/><path fill="#fff" d="M14 0l1 2.200 2.400.3-1.800 1.600.5 2.400L14 5.300l-2.100 1.200.5-2.400-1.800-1.600 2.400-.3z"/><circle cx="11" cy="18" r="1.400" fill="#c22b2b"/><circle cx="17" cy="24" r="1.400" fill="#c22b2b"/><circle cx="15.500" cy="14" r="1.200" fill="#fff"/><circle cx="9" cy="25.500" r="1.200" fill="#fff"/></svg><svg class="flake" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"><path d="M12 2v20M3.300 7l17.400 10M3.300 17L20.700 7M12 5.500l-2.200-2M12 5.500l2.200-2M12 18.500l-2.200 2M12 18.500l2.200 2"/></svg></span>
     <p>Act now. Only three new client spots are open. Get them before the New Year rush.</p>
     <a href="#apply-form">Apply now</a>
+    <span class="cheer right" aria-hidden="true"><svg class="flake" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"><path d="M12 2v20M3.300 7l17.400 10M3.300 17L20.700 7M12 5.500l-2.200-2M12 5.500l2.200-2M12 18.500l-2.200 2M12 18.500l2.200 2"/></svg><svg class="tree" viewBox="0 0 28 32"><path fill="#1d5a36" d="M14 3l7 10h-3.5l6.500 9h-4.500l6.500 7H2l6.500-7H4l6.500-9H7z"/><rect x="12" y="29" width="4" height="3" fill="#4a2f1a"/><path fill="#fff" d="M14 0l1 2.200 2.400.3-1.800 1.600.5 2.400L14 5.300l-2.100 1.200.5-2.400-1.800-1.600 2.400-.3z"/><circle cx="11" cy="18" r="1.400" fill="#c22b2b"/><circle cx="17" cy="24" r="1.400" fill="#c22b2b"/><circle cx="15.500" cy="14" r="1.200" fill="#fff"/><circle cx="9" cy="25.500" r="1.200" fill="#fff"/></svg></span>
   </div>
 </aside>
 
