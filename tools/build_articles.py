@@ -87,7 +87,7 @@ FOOT = '''</main>
 <footer>
   <div class="wrap">
     <a class="mark" href="/">DRYHURST<span>STRENGTH</span></a>
-    <p>DRYHURST STRENGTH. Premium private 1:1 personal training and strength coaching in Oak Park and River Forest, Illinois. Call, text, or WhatsApp <a href="tel:+17086649771">708-664-9771</a>.</p>
+    <p>DRYHURST STRENGTH. Premium private 1:1 personal training and strength coaching in Oak Park, River Forest, and the surrounding areas of Illinois, including Forest Park, Elmwood Park, Riverside, Berwyn, Brookfield, and La Grange. Call, text, or WhatsApp <a href="tel:+17086649771">708-664-9771</a>.</p>
     <p>This article is general education. It is not medical care, dietetic treatment, or psychotherapy. Talk to your doctor before starting a new training, nutrition, or supplement plan.</p>
   </div>
 </footer>
@@ -110,7 +110,7 @@ document.addEventListener('click', function (e) {
 
 CTA = '''  <div class="cta">
     <h2>Train with DRYHURST STRENGTH</h2>
-    <p>DRYHURST STRENGTH offers premium private 1:1 personal training in Oak Park and River Forest, by application. Tell us where you are and what you want to change, and you will get a personal reply.</p>
+    <p>DRYHURST STRENGTH offers premium private 1:1 personal training in Oak Park, River Forest, and the surrounding areas, by application. Tell us where you are and what you want to change, and you will get a personal reply.</p>
     <a class="btn" href="/#apply">Apply for coaching</a>
   </div>
 '''
@@ -275,14 +275,14 @@ def build():
     items = ''.join(
         f'''    <li><a href="/articles/{a['slug']}/"><p class="label">{a['label']}</p><h2>{html.escape(a['title'])}</h2></a><p>{a['description']}</p></li>\n'''
         for a in ARTICLES)
-    desc = 'Articles from DRYHURST STRENGTH on private 1:1 personal training, strength, and nutrition for people in Oak Park and River Forest, Illinois.'
+    desc = 'Articles from DRYHURST STRENGTH on private 1:1 personal training, strength, and nutrition for people in Oak Park, River Forest, and the surrounding areas of Illinois.'
     schema = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Articles | DRYHURST STRENGTH',
               'description': desc, 'url': BASE + '/articles/'}
     main = f'''<article>
   <header>
     <p class="label">Articles</p>
     <h1>Notes on training, from DRYHURST STRENGTH</h1>
-    <p class="standfirst">Practical guides to private 1:1 personal training in Oak Park and River Forest.</p>
+    <p class="standfirst">Practical guides to private 1:1 personal training in Oak Park, River Forest, and the surrounding areas.</p>
   </header>
   <ul class="list">
 {items}  </ul>
