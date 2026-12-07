@@ -256,6 +256,25 @@ h1.label { line-height: 1.35; text-wrap: balance; }
 .btn.ghost { background: transparent; color: var(--bone); border-color: var(--line); }
 .btn.ghost:hover { border-color: var(--bone); color: var(--bone); }
 
+/* Announcement banner, above the header */
+.notice { background: var(--ember); color: #16110b; }
+.notice .wrap {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 22px;
+  padding-top: 10px; padding-bottom: 10px; text-align: center;
+}
+.notice p {
+  margin: 0; font-family: var(--display); font-weight: 800; font-size: 1.12rem;
+  letter-spacing: .12em; text-transform: uppercase; line-height: 1.2;
+}
+.notice a {
+  font-family: var(--display); font-weight: 800; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase;
+  text-decoration: none; white-space: nowrap; padding: .5em 1.1em .42em;
+  background: #16110b; color: var(--bone); border: 2px solid #16110b; transition: background .15s, color .15s;
+}
+.notice a:hover { background: transparent; color: #16110b; }
+.notice a:focus-visible { outline-color: #16110b; }
+.stage { position: relative; }
+
 /* Header */
 header.top {
   position: absolute; inset: 0 0 auto 0; z-index: 5;
@@ -577,6 +596,14 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 </head>
 <body>
 
+<aside class="notice" aria-label="Availability">
+  <div class="wrap">
+    <p>Act now. Only three new clients are being taken on at the moment.</p>
+    <a href="#apply-form">Apply now</a>
+  </div>
+</aside>
+
+<div class="stage">
 <header class="top">
   <div class="topbar">
     <div class="wrap">
@@ -758,7 +785,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
         <p>Rates depend on how often we train and are covered in the first conversation, before you commit to anything.</p>
       </div>
       <div class="side">
-        <p>If the price is the first question, this probably is not the right coaching for you. If the result is the first question, apply.</p>
+        <p>Staying where you are is hard too. Choose the hard that gets you somewhere.</p>
         <a class="btn" href="#apply">Apply for coaching</a>
       </div>
     </div>
@@ -942,6 +969,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 </section>
 
 </main>
+</div>
 
 <footer>
   <div class="wrap">
