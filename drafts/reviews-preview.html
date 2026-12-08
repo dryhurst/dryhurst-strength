@@ -742,6 +742,8 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
   .cheer .tree { width: 22px; height: 25px; }
   .notice .wrap { padding-left: 12px; padding-right: 12px; gap: 10px; }
   nav.links a:not(.btn) { display: none; }
+  nav.links { gap: 8px; }
+  nav.links .btn { font-size: .92rem; padding: .55em .8em .47em; }
   .hero .wrap { grid-template-columns: 1fr; }
   .hero-photo {
     position: absolute; inset: 94px 0 auto 0; width: 100%; height: clamp(330px, 84vw, 640px); min-height: 0; margin: 0;
@@ -768,9 +770,14 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
 }
 @media (max-width: 480px) {
   body { font-size: 1.1rem; }
-  .mark { font-size: 1.3rem; letter-spacing: .1em; }
+  .mark { font-size: 1.16rem; letter-spacing: .08em; }
   .steps { grid-template-columns: 1fr; }
   .btn { font-size: 1.08rem; }
+}
+@media (max-width: 380px) {
+  .mark { font-size: .98rem; letter-spacing: .06em; }
+  nav.links { gap: 6px; }
+  nav.links .btn { font-size: .8rem; padding: .55em .6em .47em; letter-spacing: .06em; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -829,6 +836,7 @@ footer .fine { grid-column: 1 / -1; display: grid; gap: 8px; }
       <a href="#process">Process</a>
       <a href="#investment">Investment</a>
       <a href="#faq">Questions</a>
+      <a class="btn ghost" href="/login/">Clients</a>
       <a class="btn" href="#apply">Apply</a>
     </nav>
   </div>
