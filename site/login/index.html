@@ -42,440 +42,166 @@
 <style>
 :root {
   color-scheme: dark;
-  --wall: #12161a; --wall-2: #1a2026; --pit: #0b0e11; --line: #2c363e; --bone: #eee9e1; --mute: #9ba6ac;
-  --ember: #d4853f; --ember-deep: #a85f24; --red: #e2412f; --steel: #8d99a1;
+  --wall: #12161a; --pit: #0b0e11; --line: #2c363e; --bone: #eee9e1; --mute: #9ba6ac; --ember: #d4853f; --red: #ef6a57;
   --display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue Condensed", Impact, sans-serif;
   --body: "Newsreader", Georgia, "Times New Roman", serif;
-  --mx: 50vw; --my: 34vh;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body {
-  margin: 0; min-height: 100%; background: var(--pit); color: var(--bone); font-family: var(--body); font-size: 1.08rem; line-height: 1.5;
-  overflow-x: hidden; -webkit-font-smoothing: antialiased;
-}
+body { margin: 0; background: var(--pit); color: var(--bone); font-family: var(--body); font-size: 1.08rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
 
-/* The room: a dark wall, one warm lamp that follows the pointer, and chalk in the air. */
-.room { position: fixed; inset: 0; z-index: 0; overflow: hidden; background:
-  radial-gradient(1200px 700px at 50% 118%, rgba(212,133,63,.16), transparent 62%),
-  linear-gradient(#0d1114, #0b0e11 55%, #090b0d); }
-.room::before { content: ""; position: absolute; inset: 0;
-  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(212,133,63,.24), rgba(212,133,63,.07) 42%, transparent 68%); }
-.room::after { content: ""; position: absolute; inset: 0; opacity: .5;
-  background-image: linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
-  background-size: 56px 56px; -webkit-mask-image: radial-gradient(640px circle at var(--mx) var(--my), #000, transparent 72%); mask-image: radial-gradient(640px circle at var(--mx) var(--my), #000, transparent 72%); }
-.ghost {
-  position: absolute; left: 50%; top: 50%; transform: translate(calc(-50% + var(--px, 0px)), calc(-50% + var(--py, 0px)));
-  font-family: var(--display); font-weight: 900; font-size: clamp(9rem, 34vw, 34rem); line-height: .8; letter-spacing: -.01em; white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 1.5px rgba(238,233,225,.07); text-transform: uppercase; user-select: none; pointer-events: none;
-}
-canvas.air { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.page { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(380px, .75fr); }
 
-.top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(18px, 5vw, 56px); }
+/* Left: the statement. */
+.say {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(22px, 4vw, 52px); background: var(--wall);
+}
+.say::before { /* one hard slab of warm light across the wall */
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: 58%; width: 34%; transform: skewX(-16deg);
+  background: linear-gradient(90deg, transparent, rgba(212,133,63,.2) 40%, rgba(212,133,63,.05)); pointer-events: none;
+}
+.say::after { /* film grain */
+  content: ""; position: absolute; inset: 0; opacity: .22; pointer-events: none; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.say > * { position: relative; z-index: 1; }
 .mark { font-family: var(--display); font-weight: 900; font-size: 1.5rem; letter-spacing: .12em; text-decoration: none; color: var(--bone); }
 .mark span { color: var(--ember); }
-.top nav { display: flex; align-items: center; gap: 18px; }
-.top nav a, .sound {
-  font-family: var(--display); font-weight: 800; font-size: .95rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: var(--mute);
-  background: none; border: 0; padding: 6px 0; cursor: pointer;
+.big { margin: clamp(28px, 6vh, 80px) 0; }
+.big h1 {
+  margin: 0; font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .8; letter-spacing: -.012em;
+  font-size: clamp(5.4rem, 17.5vw, 17rem);
 }
-.top nav a:hover, .sound:hover { color: var(--ember); }
+.big h1 span { display: block; overflow: hidden; padding-top: .06em; }
+.big h1 i { display: block; font-style: normal; animation: up .8s cubic-bezier(.2,.8,.2,1) both; }
+.big h1 span + span i { color: var(--ember); animation-delay: .1s; }
+@keyframes up { from { transform: translateY(105%); } }
+.rule { display: flex; align-items: center; gap: 16px; margin-top: clamp(18px, 3vh, 34px); animation: fade .8s .35s both; }
+.rule::before { content: ""; flex: 0 0 clamp(40px, 8vw, 120px); height: 4px; background: var(--ember); }
+.rule p { margin: 0; font-size: clamp(1.1rem, 1.6vw, 1.4rem); color: var(--bone); max-width: 24em; }
+@keyframes fade { from { opacity: 0; } }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: var(--display); font-weight: 800; letter-spacing: .2em; text-transform: uppercase; font-size: .86rem; color: var(--mute); animation: fade .8s .5s both; }
+.meta a { text-decoration: none; }
+.meta a:hover { color: var(--ember); }
 
-main { position: relative; z-index: 2; display: grid; justify-items: center; padding: clamp(6px, 3vh, 34px) 18px 60px; }
-
-/* The barbell. Every character typed slides another pair of plates on. */
-.rack { width: min(880px, 100%); height: clamp(112px, 19vw, 176px); display: grid; place-items: center; margin-bottom: clamp(4px, 1.6vh, 18px); perspective: 900px; }
-.bar { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; --u: clamp(.6px, .13vw, 1.15px); will-change: transform; }
-.shaft { height: calc(11 * var(--u)); flex: 0 1 calc(330 * var(--u)); min-width: 60px; background: linear-gradient(#f4f5f6, #9aa5ad 45%, #5d6870); border-radius: 2px; position: relative;
-  background-image: linear-gradient(#f4f5f6, #9aa5ad 45%, #5d6870), repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); background-blend-mode: multiply; }
-.collar { width: calc(13 * var(--u)); height: calc(34 * var(--u)); background: linear-gradient(#e9ecee, #7f8b93 50%, #4a545b); border-radius: 2px; flex: none; }
-.sleeve { display: flex; align-items: center; height: calc(19 * var(--u)); flex: 0 0 calc(206 * var(--u)); background: linear-gradient(#dfe3e6, #8a959d 48%, #525c63); border-radius: 0 3px 3px 0; position: relative; }
-.sleeve.l { flex-direction: row-reverse; border-radius: 3px 0 0 3px; }
-.plate {
-  flex: none; width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); margin: 0 calc(1 * var(--u)); border-radius: calc(4 * var(--u));
-  background: linear-gradient(90deg, rgba(255,255,255,.22), rgba(255,255,255,0) 30%, rgba(0,0,0,.34)), var(--c);
-  box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 calc(10 * var(--u)) calc(22 * var(--u)) rgba(0,0,0,.5);
-  animation: slide-on .28s cubic-bezier(.2,1.4,.4,1) both; --from: 120px;
-}
-.sleeve.l .plate { --from: -120px; }
-.plate.off { animation: slide-off .32s ease-in both; }
-@keyframes slide-on { from { transform: translateX(var(--from)) scaleY(.9); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes slide-off { to { transform: translateX(var(--from)) translateY(60px) rotate(14deg); opacity: 0; } }
-.load { font-family: var(--display); font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-size: 1rem; text-align: center; margin: 0 0 clamp(10px, 2vh, 22px); }
-.load b { color: var(--ember); font-size: 1.7em; font-variant-numeric: tabular-nums; letter-spacing: .04em; margin: 0 .18em; display: inline-block; min-width: 2.4ch; }
-.load b.tick { animation: tick .18s ease-out; }
-@keyframes tick { from { transform: translateY(-5px) scale(1.18); color: #fff; } }
-
-/* The attempt. */
-.bar.lift { animation: lift 2.45s cubic-bezier(.3,.1,.3,1) forwards; }
-@keyframes lift {
-  0% { transform: translateY(0); }
-  14% { transform: translateY(-10%) rotate(.3deg); }
-  30% { transform: translateY(-26%) rotate(-.7deg); }
-  42% { transform: translateY(-31%) rotate(.9deg); }
-  50% { transform: translateY(-30%) rotate(-1.1deg); }
-  58% { transform: translateY(-33%) rotate(1.2deg); }
-  66% { transform: translateY(-31%) rotate(-1.4deg); }
-  74% { transform: translateY(-32%) rotate(1.5deg); }
-  82% { transform: translateY(-29%) rotate(-1.7deg); }
-  90% { transform: translateY(-27%) rotate(1.9deg); }
-  100% { transform: translateY(-25%) rotate(-2.2deg); }
-}
-.bar.drop { animation: drop .62s cubic-bezier(.5,0,.9,.4) forwards; }
-@keyframes drop {
-  0% { transform: translateY(-25%) rotate(-2.2deg); }
-  52% { transform: translateY(18%) rotate(1deg); }
-  68% { transform: translateY(4%) rotate(-.6deg); }
-  82% { transform: translateY(13%) rotate(.3deg); }
-  100% { transform: translateY(0) rotate(0); }
-}
-body.quake main, body.quake .top { animation: quake .5s linear; }
-@keyframes quake {
-  0%,100% { transform: none; } 10% { transform: translate(-9px, 7px) rotate(-.4deg); } 25% { transform: translate(8px, -6px) rotate(.4deg); }
-  40% { transform: translate(-6px, 5px); } 55% { transform: translate(5px, -3px); } 70% { transform: translate(-3px, 2px); } 85% { transform: translate(2px, -1px); }
-}
-.flash { position: fixed; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(circle at 50% 30%, rgba(226,65,47,.5), transparent 62%); opacity: 0; }
-body.quake .flash { animation: flash .7s ease-out; }
-@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
-
-/* The card. */
-.tilt { width: min(470px, 100%); perspective: 1100px; }
-.card {
-  position: relative; background: linear-gradient(160deg, rgba(34,42,50,.92), rgba(18,22,26,.94)); border: 1px solid var(--line); border-top: 4px solid var(--ember);
-  padding: clamp(22px, 4.4vw, 38px); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .18s ease-out, border-color .3s;
-  box-shadow: 0 34px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.4); backdrop-filter: blur(6px);
-}
-.card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(340px circle at var(--cx, 50%) var(--cy, 0%), rgba(212,133,63,.17), transparent 62%); }
-.card.bad { border-color: var(--red); border-top-color: var(--red); }
-.card.bad { animation: reject .42s cubic-bezier(.3,.6,.4,1); }
-@keyframes reject { 20% { translate: -14px 0; } 40% { translate: 12px 0; } 60% { translate: -8px 0; } 80% { translate: 5px 0; } }
-.label { font-family: var(--display); font-weight: 800; letter-spacing: .2em; text-transform: uppercase; font-size: .92rem; color: var(--ember); margin: 0 0 6px; }
-h1 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.1rem, 8.6vw, 2.75rem); line-height: .95; margin: 0 0 6px; white-space: nowrap; letter-spacing: .01em; }
-h1 em { font-style: normal; color: var(--ember); }
-.sub { color: var(--mute); margin: 0 0 18px; }
-.field { margin-bottom: 16px; position: relative; }
-label { display: block; font-family: var(--display); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; font-size: .9rem; margin-bottom: 6px; color: var(--bone); }
+/* Right: the door. */
+.door { display: flex; flex-direction: column; justify-content: center; padding: clamp(26px, 4vw, 60px); background: var(--pit); border-left: 1px solid var(--line); }
+form { width: 100%; max-width: 420px; margin: 0 auto; animation: fade .7s .25s both; }
+.label { font-family: var(--display); font-weight: 800; letter-spacing: .22em; text-transform: uppercase; font-size: .9rem; color: var(--ember); margin: 0 0 8px; }
+h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.2rem, 3.4vw, 2.9rem); line-height: .95; margin: 0 0 28px; }
+.field { position: relative; margin-bottom: 22px; }
+label { display: block; font-family: var(--display); font-weight: 800; letter-spacing: .18em; text-transform: uppercase; font-size: .86rem; color: var(--mute); margin-bottom: 2px; transition: color .2s; }
+.field:focus-within label { color: var(--ember); }
 input {
-  width: 100%; font: inherit; font-size: 1.1rem; color: var(--bone); background: rgba(8,10,12,.75); border: 1px solid var(--line); border-radius: 0; padding: 14px 14px 13px; transition: border-color .2s, box-shadow .2s;
+  width: 100%; font: inherit; font-size: 1.2rem; color: var(--bone); background: transparent; border: 0; border-bottom: 2px solid var(--line); border-radius: 0; padding: 10px 0 11px;
 }
-input::placeholder { color: var(--mute); opacity: .5; }
-input:focus { outline: none; border-color: var(--ember); box-shadow: 0 0 0 3px rgba(212,133,63,.2), 0 0 34px rgba(212,133,63,.14); }
-.peek { position: absolute; right: 6px; bottom: 7px; height: 38px; padding: 0 10px; background: none; border: 0; color: var(--mute); cursor: pointer;
-  font-family: var(--display); font-weight: 800; letter-spacing: .14em; font-size: .82rem; text-transform: uppercase; }
+input::placeholder { color: var(--mute); opacity: .45; }
+input:focus { outline: none; }
+.field::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--ember); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.field:focus-within::after { transform: scaleX(1); }
+#pw { padding-right: 64px; }
+.peek { position: absolute; right: 0; bottom: 8px; height: 34px; padding: 0 2px; background: none; border: 0; color: var(--mute); cursor: pointer; font-family: var(--display); font-weight: 800; letter-spacing: .16em; font-size: .8rem; text-transform: uppercase; }
 .peek:hover { color: var(--ember); }
-#pw { padding-right: 76px; }
 .go {
-  position: relative; width: 100%; margin-top: 6px; padding: 17px 18px 15px; border: 2px solid var(--ember); background: var(--ember); color: #16110b; cursor: pointer; overflow: hidden;
-  font-family: var(--display); font-weight: 900; font-size: 1.35rem; letter-spacing: .16em; text-transform: uppercase;
-  transform: translate(var(--bx, 0px), var(--by, 0px)); transition: transform .16s ease-out, background .2s, color .2s;
+  position: relative; overflow: hidden; width: 100%; margin-top: 10px; padding: 18px 18px 16px; border: 2px solid var(--ember); background: var(--ember); color: #16110b; cursor: pointer;
+  font-family: var(--display); font-weight: 900; font-size: 1.3rem; letter-spacing: .18em; text-transform: uppercase; transition: background .2s, color .2s;
 }
-.go::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-18deg); animation: sheen 3.4s ease-in-out infinite; }
-@keyframes sheen { 0%, 62% { left: -40%; } 100% { left: 130%; } }
-.go:hover { background: #e5964f; }
+.go:hover { background: transparent; color: var(--ember); }
 .go:disabled { background: transparent; color: var(--ember); cursor: progress; }
-.go:disabled::after { display: none; }
-
-.lights { display: flex; justify-content: center; gap: 16px; margin: 20px 0 4px; }
-.lights i { width: 26px; height: 26px; border-radius: 50%; background: #1b2126; border: 1px solid var(--line); box-shadow: inset 0 2px 6px rgba(0,0,0,.6); transition: background .12s, box-shadow .12s; }
-.lights i.red { background: var(--red); border-color: #ff8c7d; box-shadow: 0 0 22px 5px rgba(226,65,47,.65), inset 0 -3px 6px rgba(0,0,0,.3); }
-.lights-cap { text-align: center; font-family: var(--display); font-weight: 800; letter-spacing: .18em; font-size: .78rem; text-transform: uppercase; color: var(--mute); margin: 0; min-height: 1.3em; }
-
-.verdict { display: none; margin-top: 16px; padding: 14px 16px 13px; border: 1px solid var(--red); background: rgba(226,65,47,.1); }
-.verdict.on { display: block; animation: rise .3s ease-out; }
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-.verdict strong { display: block; font-family: var(--display); font-weight: 900; text-transform: uppercase; letter-spacing: .1em; font-size: 1.3rem; color: #ff8c7d; line-height: 1.1; margin-bottom: 4px; }
-.verdict p { margin: 0; color: var(--bone); font-size: 1rem; }
-.verdict a { color: var(--ember); font-weight: 500; }
-.stamp {
-  position: absolute; right: -16px; top: -20px; z-index: 3; font-family: var(--display); font-weight: 900; font-size: clamp(1.7rem, 6vw, 2.4rem); letter-spacing: .1em; text-transform: uppercase;
-  color: var(--red); border: 4px solid var(--red); padding: 2px 12px 0; transform: rotate(9deg) scale(3); opacity: 0; pointer-events: none; mix-blend-mode: screen;
-}
-.stamp.on { animation: stamp .34s cubic-bezier(.2,.9,.3,1.2) forwards; }
-@keyframes stamp { to { transform: rotate(9deg) scale(1); opacity: .95; } }
-.small { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; font-size: .96rem; color: var(--mute); }
-.small button { background: none; border: 0; padding: 0; font: inherit; color: var(--mute); text-decoration: underline; cursor: pointer; }
+.go:disabled::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--ember); transform-origin: 0 50%; animation: check 1.1s cubic-bezier(.5,0,.2,1) both; }
+@keyframes check { from { transform: scaleX(0); } }
+.err { display: none; margin-top: 22px; padding-left: 16px; border-left: 4px solid var(--red); }
+.err.on { display: block; animation: in .35s cubic-bezier(.2,.8,.2,1); }
+@keyframes in { from { opacity: 0; transform: translateX(-10px); } }
+.err strong { display: block; font-family: var(--display); font-weight: 900; text-transform: uppercase; letter-spacing: .1em; font-size: 1.25rem; color: var(--red); line-height: 1.15; margin-bottom: 4px; }
+.err p { margin: 0; font-size: 1rem; }
+.err a { color: var(--ember); }
+form.no { animation: no .36s cubic-bezier(.3,.6,.4,1); }
+@keyframes no { 25% { transform: translateX(-9px); } 55% { transform: translateX(7px); } 80% { transform: translateX(-3px); } }
+.small { display: flex; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-top: 26px; font-size: .96rem; color: var(--mute); }
+.small button { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 .small button:hover, .small a:hover { color: var(--ember); }
-.foot { margin-top: 26px; text-align: center; color: var(--mute); font-size: .92rem; max-width: 34em; }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-@media (max-width: 560px) {
-  .mark { font-size: 1.22rem; letter-spacing: .1em; }
-  .top nav a.home { display: none; }
-  .sleeve { flex-basis: calc(150 * var(--u)); }
-  .bar { --u: .78px; }
-  .shaft { flex-basis: 96px; }
-  .stamp { right: 2px; top: -22px; }
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .say { padding-bottom: 26px; }
+  .big { margin: 22px 0 0; }
+  .big h1 { font-size: clamp(4.6rem, 25vw, 11rem); }
+  .meta { display: none; }
+  .door { border-left: 0; border-top: 1px solid var(--line); justify-content: flex-start; }
+  .mark { font-size: 1.25rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .plate, .go::after, .bar.lift, .bar.drop, body.quake main, body.quake .top, body.quake .flash, .card.bad, .stamp.on { animation: none; }
-  .stamp.on { transform: rotate(9deg); opacity: .95; }
-  .card { transform: none; }
-}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="room" aria-hidden="true"><div class="ghost">Clients</div></div>
-<canvas class="air" aria-hidden="true"></canvas>
-<div class="flash" aria-hidden="true"></div>
-
-<header class="top">
-  <a class="mark" href="/" aria-label="DRYHURST STRENGTH, home">DRYHURST<span>STRENGTH</span></a>
-  <nav aria-label="Site">
-    <button class="sound" type="button" aria-pressed="true">Sound on</button>
-    <a class="home" href="/">Back to site</a>
-  </nav>
-</header>
-
-<main>
-  <div class="rack" aria-hidden="true">
-    <div class="bar" id="bar">
-      <div class="sleeve l" id="sl"></div><div class="collar"></div><div class="shaft"></div><div class="collar"></div><div class="sleeve r" id="sr"></div>
+<div class="page">
+  <section class="say">
+    <a class="mark" href="/" aria-label="DRYHURST STRENGTH, home">DRYHURST<span>STRENGTH</span></a>
+    <div class="big">
+      <h1><span><i>Clients</i></span><span><i>only.</i></span></h1>
+      <div class="rule"><p>Your plan, your numbers, your week. Behind this door.</p></div>
     </div>
-  </div>
-  <p class="load" aria-hidden="true">On the bar <b id="lb">45</b> lb</p>
+    <div class="meta"><a href="/">Back to site</a><a href="/#apply">Apply for coaching</a><a href="tel:+17086649771">708-664-9771</a></div>
+  </section>
 
-  <div class="tilt">
-    <form class="card" id="card" novalidate autocomplete="off">
-      <span class="stamp" id="stamp" aria-hidden="true">No lift</span>
-      <p class="label">Clients only</p>
-      <h1>Step up <em>to the bar.</em></h1>
-      <p class="sub">Sign in to your training plan. Every keystroke loads the bar.</p>
-
+  <main class="door">
+    <form id="f" novalidate autocomplete="off">
+      <p class="label">Client login</p>
+      <h2>Sign in</h2>
       <div class="field">
         <label for="em">Email</label>
         <input id="em" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="john@example.com" required>
       </div>
       <div class="field">
         <label for="pw">Password</label>
-        <input id="pw" type="password" autocomplete="off" placeholder="Your password" required>
+        <input id="pw" type="password" autocomplete="off" placeholder="Password" required>
         <button class="peek" type="button" id="peek" aria-pressed="false" aria-label="Show password">Show</button>
       </div>
-
-      <button class="go" id="go" type="submit">Attempt the lift</button>
-
-      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="lights-cap" id="cap" aria-hidden="true">Three judges. Three lights.</p>
-
-      <div class="verdict" id="verdict" role="alert" aria-live="assertive"></div>
-
+      <button class="go" id="go" type="submit">Sign in</button>
+      <div class="err" id="err" role="alert"></div>
       <div class="small">
         <button type="button" id="forgot">Forgot your password?</button>
         <a href="/#apply">Not a client yet? Apply</a>
       </div>
     </form>
-  </div>
-
-  <p class="foot">This door opens for current clients. Coaching is by application: <a href="/#apply">apply here</a>, or call, text, or WhatsApp <a href="tel:+17086649771">708-664-9771</a>.</p>
-</main>
+  </main>
+</div>
 
 <script>
+// Nothing typed here is sent or stored anywhere. There is no request, only the answer below.
 (function () {
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root = document.documentElement, body = document.body;
-  var bar = document.getElementById('bar'), sl = document.getElementById('sl'), sr = document.getElementById('sr'), lb = document.getElementById('lb');
-  var card = document.getElementById('card'), em = document.getElementById('em'), pw = document.getElementById('pw'), go = document.getElementById('go');
-  var verdict = document.getElementById('verdict'), stamp = document.getElementById('stamp'), cap = document.getElementById('cap');
-  var lights = [].slice.call(document.querySelectorAll('.lights i'));
+  var f = document.getElementById('f'), em = document.getElementById('em'), pw = document.getElementById('pw'), go = document.getElementById('go'), err = document.getElementById('err'), peek = document.getElementById('peek');
   var busy = false;
-
-  // ---- Sound: a few synthesised gym noises, nothing loaded from anywhere.
-  var soundOn = true, ac = null;
-  function audio() {
-    if (!soundOn) return null;
-    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; }
-    return ac;
+  var APPLY = 'Coaching is by application. <a href="/#apply">Apply for coaching</a> or call Jonathan at <a href="tel:+17086649771">708-664-9771</a>.';
+  function say(head, html) {
+    err.innerHTML = '<strong>' + head + '</strong><p>' + html + '</p>';
+    err.classList.remove('on'); f.classList.remove('no'); void f.offsetWidth; err.classList.add('on'); f.classList.add('no');
+    if (err.scrollIntoView) err.scrollIntoView({ block: 'nearest' });
   }
-  function noise(a, dur) {
-    var n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
-    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-    var s = a.createBufferSource(); s.buffer = b; return s;
-  }
-  function clink(big) {
-    var a = audio(); if (!a) return; var t = a.currentTime;
-    [2140, 3310, 4870].forEach(function (f, i) {
-      var o = a.createOscillator(), g = a.createGain();
-      o.type = 'triangle'; o.frequency.value = f * (big ? .62 : 1) * (1 + (Math.random() - .5) * .03);
-      g.gain.setValueAtTime((big ? .07 : .03) / (i + 1), t); g.gain.exponentialRampToValueAtTime(.0001, t + (big ? .5 : .16));
-      o.connect(g).connect(a.destination); o.start(t); o.stop(t + .55);
-    });
-  }
-  function slam() {
-    var a = audio(); if (!a) return; var t = a.currentTime;
-    var o = a.createOscillator(), g = a.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(34, t + .4);
-    g.gain.setValueAtTime(.7, t); g.gain.exponentialRampToValueAtTime(.0001, t + .6);
-    o.connect(g).connect(a.destination); o.start(t); o.stop(t + .65);
-    var n = noise(a, .5), f = a.createBiquadFilter(), ng = a.createGain();
-    f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = .6;
-    ng.gain.setValueAtTime(.32, t); ng.gain.exponentialRampToValueAtTime(.0001, t + .45);
-    n.connect(f).connect(ng).connect(a.destination); n.start(t);
-    [437, 911, 1378, 2260, 3105].forEach(function (fq, i) {
-      var p = a.createOscillator(), pg = a.createGain();
-      p.type = 'square'; p.frequency.value = fq;
-      pg.gain.setValueAtTime(.05 / (i + 1), t + .01); pg.gain.exponentialRampToValueAtTime(.0001, t + 1.1 - i * .12);
-      p.connect(pg).connect(a.destination); p.start(t); p.stop(t + 1.2);
-    });
-  }
-  function buzz(i) {
-    var a = audio(); if (!a) return; var t = a.currentTime, o = a.createOscillator(), g = a.createGain();
-    o.type = 'sawtooth'; o.frequency.value = 196 - i * 22;
-    g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.0001, t + .22);
-    o.connect(g).connect(a.destination); o.start(t); o.stop(t + .25);
-  }
-  var sb = document.querySelector('.sound');
-  sb.addEventListener('click', function () {
-    soundOn = !soundOn; sb.textContent = soundOn ? 'Sound on' : 'Sound off'; sb.setAttribute('aria-pressed', soundOn);
-    if (soundOn) clink(false);
-  });
-
-  // ---- The air: chalk dust that drifts, scatters from the pointer, and bursts when the bar lands.
-  var cv = document.querySelector('canvas.air'), cx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, dust = [], mx = -999, my = -999;
-  function size() {
-    dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var want = calm ? 0 : Math.round(Math.min(150, W * H / 9000));
-    while (dust.length < want) dust.push(mote(true));
-    dust = dust.filter(function (m, i) { return m.burst || i < want; });
-  }
-  function mote(anywhere) {
-    var z = Math.random();
-    return { x: Math.random() * W, y: anywhere ? Math.random() * H : H + 10, z: z, r: .5 + z * 1.9, vx: (Math.random() - .5) * 6, vy: -(3 + z * 12), a: .1 + z * .4,
-      ph: Math.random() * 6.3, ember: Math.random() < .2 };
-  }
-  function puff(x, y, n, power) {
-    if (calm) return;
-    for (var i = 0; i < n; i++) {
-      var ang = Math.random() * Math.PI * 2, sp = power * (.25 + Math.random());
-      dust.push({ x: x, y: y, z: 1, r: .8 + Math.random() * 2.6, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp * .7 - power * .35, a: .75, ph: 0, burst: 1, life: 1, ember: Math.random() < .25 });
-    }
-  }
-  var last = 0;
-  function frame(now) {
-    var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-    cx.clearRect(0, 0, W, H);
-    for (var i = dust.length - 1; i >= 0; i--) {
-      var m = dust[i];
-      var dx = m.x - mx, dy = m.y - my, d2 = dx * dx + dy * dy;
-      if (d2 < 16000 && d2 > 1) { var f = (1 - d2 / 16000) * 260 * dt / Math.sqrt(d2); m.vx += dx * f; m.vy += dy * f; }
-      if (m.burst) {
-        m.vy += 130 * dt; m.vx *= 1 - 1.6 * dt; m.vy *= 1 - 1.2 * dt; m.life -= dt * .55;
-        if (m.life <= 0) { dust.splice(i, 1); continue; }
-      } else {
-        m.ph += dt; m.vx += Math.sin(m.ph * .8) * 3 * dt; m.vx *= 1 - .6 * dt; m.vy += (-(3 + m.z * 12) - m.vy) * .8 * dt;
-        if (m.y < -12 || m.x < -30 || m.x > W + 30) { dust[i] = mote(false); continue; }
-      }
-      m.x += m.vx * dt; m.y += m.vy * dt;
-      var al = m.burst ? m.a * m.life : m.a * (.6 + .4 * Math.sin(m.ph * 1.7));
-      cx.fillStyle = m.ember ? 'rgba(232,150,80,' + al + ')' : 'rgba(238,233,225,' + al + ')';
-      cx.beginPath(); cx.arc(m.x, m.y, m.r, 0, 6.2832); cx.fill();
-    }
-    requestAnimationFrame(frame);
-  }
-  size(); addEventListener('resize', size);
-  if (!calm) requestAnimationFrame(frame);
-
-  // ---- Pointer: the lamp, the ghost word, the card's tilt, and the pull on the button.
-  addEventListener('pointermove', function (e) {
-    mx = e.clientX; my = e.clientY;
-    root.style.setProperty('--mx', mx + 'px'); root.style.setProperty('--my', my + 'px');
-    if (calm) return;
-    var nx = mx / innerWidth - .5, ny = my / innerHeight - .5;
-    root.style.setProperty('--px', (-nx * 46) + 'px'); root.style.setProperty('--py', (-ny * 30) + 'px');
-    var r = card.getBoundingClientRect();
-    card.style.setProperty('--cx', (mx - r.left) + 'px'); card.style.setProperty('--cy', (my - r.top) + 'px');
-    if (e.pointerType === 'mouse') {
-      card.style.setProperty('--ry', (nx * 7) + 'deg'); card.style.setProperty('--rx', (-ny * 6) + 'deg');
-      var g = go.getBoundingClientRect(), gx = mx - (g.left + g.width / 2), gy = my - (g.top + g.height / 2);
-      var near = Math.abs(gx) < g.width / 2 + 70 && Math.abs(gy) < g.height / 2 + 60 && !go.disabled;
-      go.style.setProperty('--bx', near ? gx * .12 + 'px' : '0px'); go.style.setProperty('--by', near ? gy * .22 + 'px' : '0px');
-    }
-  });
-  addEventListener('pointerdown', function (e) {
-    if (e.target.closest('.card, .top')) return;
-    puff(e.clientX, e.clientY, 26, 170);
-  });
-
-  // ---- Loading the bar.
-  var KINDS = [ { lb: 45, h: 150, w: 15, c: '#d4853f' }, { lb: 45, h: 150, w: 15, c: '#a85f24' }, { lb: 45, h: 150, w: 15, c: '#d4853f' }, { lb: 45, h: 150, w: 15, c: '#a85f24' },
-                { lb: 25, h: 112, w: 12, c: '#eee9e1' }, { lb: 25, h: 112, w: 12, c: '#cfc9bf' }, { lb: 10, h: 80, w: 9, c: '#8d99a1' }, { lb: 10, h: 80, w: 9, c: '#74808a' },
-                { lb: 5, h: 60, w: 7, c: '#5d6870' }, { lb: 5, h: 60, w: 7, c: '#4b555c' } ];
-  var MAXP = 10, pairs = 0, shown = 45;
-  function plate(k) { var p = document.createElement('div'); p.className = 'plate'; p.style.setProperty('--h', k.h); p.style.setProperty('--w', k.w); p.style.setProperty('--c', k.c); return p; }
-  function weight(n) { var w = 45, p = Math.min(n >> 1, MAXP); for (var i = 0; i < p; i++) w += KINDS[i].lb * 2; return w + (n - p * 2) * 5; }
-  function drop1(side) {
-    var live = [].filter.call(side.children, function (c) { return !c.classList.contains('off'); }), p = live[live.length - 1];
-    if (!p) return; p.classList.add('off'); setTimeout(function () { p.remove(); }, calm ? 0 : 320);
-  }
-  var count = 0;
-  function sync() {
-    var n = em.value.length + pw.value.length, target = Math.min(n >> 1, MAXP);
-    while (pairs < target) { sl.appendChild(plate(KINDS[pairs])); sr.appendChild(plate(KINDS[pairs])); clink(KINDS[pairs].lb >= 45); pairs++; }
-    while (pairs > target) { drop1(sl); drop1(sr); pairs--; }
-    if (n !== count) { count = n; roll(weight(n)); }
-  }
-  var rollId = 0;
-  function roll(to) {
-    var from = shown, t0 = performance.now(), id = ++rollId;
-    lb.classList.remove('tick'); void lb.offsetWidth; lb.classList.add('tick');
-    if (calm) { shown = to; lb.textContent = to; return; }
-    (function step(now) {
-      if (id !== rollId) return;
-      var u = Math.min(1, (now - t0) / 260); shown = Math.round(from + (to - from) * u); lb.textContent = shown;
-      if (u < 1) requestAnimationFrame(step);
-    })(t0);
-  }
-  function typed() { sync(); if (!busy && verdict.classList.contains('on')) { verdict.classList.remove('on'); card.classList.remove('bad'); clearMarks(); } }
-  em.addEventListener('input', typed); pw.addEventListener('input', typed);
-
-  var peek = document.getElementById('peek');
+  function hush() { if (!busy) err.classList.remove('on'); }
+  em.addEventListener('input', hush); pw.addEventListener('input', hush);
   peek.addEventListener('click', function () {
     var show = pw.type === 'password'; pw.type = show ? 'text' : 'password';
     peek.textContent = show ? 'Hide' : 'Show'; peek.setAttribute('aria-pressed', show); peek.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
   });
-
-  // ---- The attempt. Nothing typed here is sent or stored anywhere: there is no request, only the answer below.
-  function say(head, html) { verdict.innerHTML = '<strong>' + head + '</strong><p>' + html + '</p>'; verdict.classList.remove('on'); void verdict.offsetWidth; verdict.classList.add('on'); }
-  function reject() { card.classList.remove('bad'); void card.offsetWidth; card.classList.add('bad'); }
-  function clearMarks() { stamp.classList.remove('on'); lights.forEach(function (l) { l.classList.remove('red'); }); cap.textContent = 'Three judges. Three lights.'; }
-  var APPLY = 'Coaching is by application. <a href="/#apply">Apply for coaching</a> or call Jonathan at <a href="tel:+17086649771">708-664-9771</a>.';
-
-  card.addEventListener('submit', function (e) {
+  f.addEventListener('submit', function (e) {
     e.preventDefault();
     if (busy) return;
-    clearMarks();
-    var mail = em.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { reject(); buzz(0); say('Bar is not loaded', 'Enter the email address you signed up with.'); em.focus(); return; }
-    if (!pw.value) { reject(); buzz(0); say('Bar is not loaded', 'Enter your password.'); pw.focus(); return; }
-    busy = true; go.disabled = true; em.readOnly = pw.readOnly = true; verdict.classList.remove('on'); card.classList.remove('bad');
-    go.textContent = 'Bar is moving'; cap.textContent = 'Checking the roster';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { say('Check your email', 'Enter the email address you signed up with.'); em.focus(); return; }
+    if (!pw.value) { say('Enter your password', 'The password field is empty.'); pw.focus(); return; }
+    busy = true; go.disabled = true; go.textContent = 'Checking'; err.classList.remove('on');
     if (window.plausible) window.plausible('Client login attempt');
-    var T = calm ? 0 : 1;
-    bar.classList.remove('drop'); bar.classList.add('lift');
-    [0, 1, 2].forEach(function (i) { setTimeout(function () { lights[i].classList.add('red'); buzz(i); }, T * (1350 + i * 360) + (calm ? i * 60 : 0)); });
     setTimeout(function () {
-      bar.classList.remove('lift'); bar.classList.add('drop');
-      setTimeout(function () {
-        slam(); body.classList.remove('quake'); void body.offsetWidth; body.classList.add('quake');
-        var r = bar.getBoundingClientRect();
-        puff(r.left + r.width * .16, r.bottom - 6, 70, 330); puff(r.right - r.width * .16, r.bottom - 6, 70, 330); puff(r.left + r.width / 2, r.bottom, 40, 220);
-        if (navigator.vibrate) { try { navigator.vibrate([60, 40, 120]); } catch (err) {} }
-        stamp.classList.add('on'); reject();
-        cap.textContent = 'No lift';
-        say('No account found', 'There is no client account for that email and password. ' + APPLY);
-        pw.value = ''; sync();
-        if (verdict.scrollIntoView) verdict.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
-        busy = false; go.disabled = false; em.readOnly = pw.readOnly = false; go.textContent = 'Attempt the lift';
-      }, T * 330);
-    }, T * 2500 + (calm ? 300 : 0));
+      busy = false; go.disabled = false; go.textContent = 'Sign in'; pw.value = '';
+      say('No account found', 'There is no client account for that email and password. ' + APPLY);
+    }, 1150);
   });
-  bar.addEventListener('animationend', function (e) { if (e.animationName === 'drop') bar.classList.remove('drop'); });
-
   document.getElementById('forgot').addEventListener('click', function () {
-    clearMarks(); reject(); buzz(1);
-    var mail = em.value.trim();
-    say('No account found', (mail ? 'There is no client account for that email, so there is no password to reset. ' : 'There is no client account to reset a password for. ') + APPLY);
+    say('No account found', (em.value.trim() ? 'There is no client account for that email, so there is no password to reset. ' : 'There is no client account to reset a password for. ') + APPLY);
   });
 })();
 </script>
