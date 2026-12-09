@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DRYHURST STRENGTH client kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --wall: #12161a; --panel: #1a2026; --line: #2c363e; --bone: #eee9e1; --mute: #9ba6ac; --ember: #d4853f; --ember-deep: #a85f24;
+  --display: "Big Shoulders Display", Impact, sans-serif; --serif: "Newsreader", Georgia, serif; }
+html, body { width: 1800px; height: 1200px; background: var(--wall); color: var(--bone); overflow: hidden; }
+.sheet { width: 1800px; height: 1200px; display: grid; grid-template-columns: 500px 1fr; background: radial-gradient(ellipse at 70% 20%, #1e252b 0%, #12161a 60%); }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; border-right: 1px solid var(--line); }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 18%; filter: saturate(.85) contrast(1.05); }
+.hero::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgba(18,22,26,.82) 0%, rgba(18,22,26,0) 26%, rgba(18,22,26,0) 44%, rgba(18,22,26,.94) 74%, #12161a 100%),
+  radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%); }
+.hero .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--ember); z-index: 2; }
+.hero .top { position: absolute; z-index: 2; left: 48px; top: 40px; right: 36px; }
+.label { font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: .28em; text-transform: uppercase; color: var(--ember); }
+.hero .bottom { position: absolute; z-index: 2; left: 48px; right: 40px; bottom: 44px; }
+.mark { font-family: var(--display); font-weight: 900; font-size: 104px; line-height: .84; text-transform: uppercase; letter-spacing: .005em; }
+.mark span { display: block; color: var(--ember); }
+.kit { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: .2em; text-transform: uppercase; margin-top: 18px; }
+.lede { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--mute); margin-top: 8px; line-height: 1.35; }
+.swatches { display: flex; gap: 14px; margin-top: 26px; }
+.sw { display: grid; gap: 6px; }
+.sw i { display: block; width: 58px; height: 30px; border: 1px solid #3a454e; }
+.sw b { font-family: var(--display); font-weight: 600; font-size: 11px; letter-spacing: .14em; color: var(--mute); }
+.type { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); margin-top: 14px; }
+
+/* Products */
+.products { padding: 34px 36px 32px; display: grid; grid-template-rows: auto 1fr; gap: 22px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.head h2 { font-family: var(--display); font-weight: 900; font-size: 34px; letter-spacing: .06em; text-transform: uppercase; }
+.head h2 em { font-style: normal; color: var(--ember); }
+.head p { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--mute); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 20px; min-height: 0; }
+.card { background: linear-gradient(180deg, #1c232a 0%, #161b20 100%); border: 1px solid var(--line); display: grid; grid-template-rows: 1fr auto; min-height: 0; position: relative; }
+.card.wide { grid-column: span 2; }
+.stage { display: flex; align-items: center; justify-content: center; padding: 14px 14px 0; min-height: 0; }
+.stage svg { width: 100%; height: 100%; max-height: 380px; overflow: visible; }
+.cap-text { padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.cap-text h3 { font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: .14em; text-transform: uppercase; }
+.cap-text p { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--mute); margin-top: 3px; line-height: 1.3; }
+.num { position: absolute; top: 12px; left: 14px; font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .2em; color: var(--ember); }
+svg text { font-family: "Big Shoulders Display", Impact, sans-serif; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="db" viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect x="18" y="28.5" width="28" height="7"/><rect x="12" y="15" width="9" height="34" rx="2.5"/><rect x="43" y="15" width="9" height="34" rx="2.5"/><rect x="4" y="22" width="6.5" height="20" rx="2"/><rect x="53.5" y="22" width="6.5" height="20" rx="2"/></g></symbol>
+    <linearGradient id="shadeX" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+    <linearGradient id="shadeY" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+    <pattern id="knit" width="7" height="9" patternUnits="userSpaceOnUse"><path d="M0 0 L3.5 4.5 L7 0 M0 4.5 L3.5 9 L7 4.5" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="1"/></pattern>
+    <pattern id="rib" width="7" height="10" patternUnits="userSpaceOnUse"><rect width="3" height="10" fill="#000" fill-opacity=".16"/></pattern>
+    <pattern id="terry" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="#000" fill-opacity=".07"/><circle cx="4" cy="4" r=".8" fill="#fff" fill-opacity=".25"/></pattern>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".45"/></filter>
+    <path id="badgeRing" d="M 0 -47 A 47 47 0 1 1 -0.01 -47"/>
+  </defs>
+</svg>
+
+<div class="sheet">
+  <section class="hero">
+    <img src="coach.webp" alt="">
+    <div class="bar"></div>
+    <div class="top"><p class="label">Premium 1:1 personal training</p></div>
+    <div class="bottom">
+      <h1 class="mark">DRYHURST <span>STRENGTH</span></h1>
+      <p class="kit">Client kit</p>
+      <p class="lede">Gear for the people doing the work. Given to clients, never sold.</p>
+      <div class="swatches">
+        <div class="sw"><i style="background:#12161a"></i><b>WALL 12161A</b></div>
+        <div class="sw"><i style="background:#d4853f"></i><b>EMBER D4853F</b></div>
+        <div class="sw"><i style="background:#eee9e1"></i><b>BONE EEE9E1</b></div>
+        <div class="sw"><i style="background:#9ba6ac"></i><b>STEEL 9BA6AC</b></div>
+      </div>
+      <p class="type">Big Shoulders Display 900 · Newsreader italic</p>
+    </div>
+  </section>
+
+  <section class="products">
+    <div class="head">
+      <h2>The <em>client kit</em></h2>
+      <p>Oak Park, River Forest, and the surrounding areas</p>
+    </div>
+    <div class="grid">
+
+      <!-- 01 Tee front and back -->
+      <article class="card wide">
+        <span class="num">01</span>
+        <div class="stage">
+          <svg viewBox="0 0 560 300">
+            <g transform="translate(14 10)" filter="url(#drop)">
+              <path d="M88 18 L50 28 L8 70 L36 108 L62 90 L62 266 Q62 272 68 272 L192 272 Q198 272 198 266 L198 90 L224 108 L252 70 L210 28 L172 18 Q130 44 88 18 Z" fill="#171b1f"/>
+              <path d="M88 18 L50 28 L8 70 L36 108 L62 90 L62 266 Q62 272 68 272 L192 272 Q198 272 198 266 L198 90 L224 108 L252 70 L210 28 L172 18 Q130 44 88 18 Z" fill="url(#shadeX)"/>
+              <path d="M88 18 Q130 44 172 18 L166 16 Q130 38 94 16 Z" fill="#262c32"/>
+              <path d="M62 90 Q70 150 64 210 M198 90 Q190 160 196 230 M100 250 Q130 244 160 252" stroke="#000" stroke-opacity=".25" stroke-width="2" fill="none"/>
+              <use href="#db" x="117" y="68" width="26" height="26" fill="#d4853f"/>
+              <text x="130" y="118" text-anchor="middle" font-weight="900" font-size="25" letter-spacing="1" fill="#eee9e1">DRYHURST</text>
+              <text x="130" y="140" text-anchor="middle" font-weight="900" font-size="25" letter-spacing="1" fill="#d4853f">STRENGTH</text>
+              <text x="130" y="152" text-anchor="middle" font-weight="600" font-size="6.5" letter-spacing="2.4" fill="#9ba6ac">OAK PARK · RIVER FOREST</text>
+            </g>
+            <g transform="translate(290 10)" filter="url(#drop)">
+              <path d="M88 18 L50 28 L8 70 L36 108 L62 90 L62 266 Q62 272 68 272 L192 272 Q198 272 198 266 L198 90 L224 108 L252 70 L210 28 L172 18 Q130 30 88 18 Z" fill="#171b1f"/>
+              <path d="M88 18 L50 28 L8 70 L36 108 L62 90 L62 266 Q62 272 68 272 L192 272 Q198 272 198 266 L198 90 L224 108 L252 70 L210 28 L172 18 Q130 30 88 18 Z" fill="url(#shadeX)"/>
+              <path d="M88 18 Q130 30 172 18 L166 16 Q130 25 94 16 Z" fill="#262c32"/>
+              <path d="M62 90 Q70 150 64 210 M198 90 Q190 160 196 230" stroke="#000" stroke-opacity=".25" stroke-width="2" fill="none"/>
+              <text x="130" y="52" text-anchor="middle" font-weight="800" font-size="8" letter-spacing="3" fill="#d4853f">DRYHURST STRENGTH</text>
+              <text x="130" y="112" text-anchor="middle" font-weight="900" font-size="31" fill="#eee9e1">GET STRONG.</text>
+              <text x="130" y="142" text-anchor="middle" font-weight="900" font-size="31" fill="#d4853f">THE REST</text>
+              <text x="130" y="172" text-anchor="middle" font-weight="900" font-size="31" fill="#d4853f">FOLLOWS.</text>
+              <rect x="112" y="186" width="36" height="3" fill="#d4853f"/>
+              <text x="130" y="204" text-anchor="middle" font-weight="600" font-size="7" letter-spacing="2.4" fill="#9ba6ac">DRYHURSTSTRENGTH.COM</text>
+            </g>
+          </svg>
+        </div>
+        <div class="cap-text"><h3>Heavyweight tee, front and back</h3><p>Black heavyweight cotton. Chest lockup on the front, the tagline big across the back.</p></div>
+      </article>
+
+      <!-- 02 Hoodie -->
+      <article class="card">
+        <span class="num">02</span>
+        <div class="stage">
+          <svg viewBox="0 0 260 300">
+            <g filter="url(#drop)">
+              <path d="M80 40 Q78 6 130 4 Q182 6 180 40 Z" fill="#d9d2c6"/>
+              <path d="M80 40 L44 52 Q20 62 14 100 L6 240 Q6 250 16 252 L40 254 Q48 254 49 244 L62 120 L62 268 Q62 276 70 276 L190 276 Q198 276 198 268 L198 120 L211 244 Q212 254 220 254 L244 252 Q254 250 254 240 L246 100 Q240 62 216 52 L180 40 Z" fill="#e9e3d9"/>
+              <path d="M80 40 L44 52 Q20 62 14 100 L6 240 Q6 250 16 252 L40 254 Q48 254 49 244 L62 120 L62 268 Q62 276 70 276 L190 276 Q198 276 198 268 L198 120 L211 244 Q212 254 220 254 L244 252 Q254 250 254 240 L246 100 Q240 62 216 52 L180 40 Z" fill="url(#shadeX)" opacity=".6"/>
+              <path d="M80 40 Q130 78 180 40 Q178 20 130 18 Q82 20 80 40 Z" fill="#cfc7ba"/>
+              <path d="M94 40 Q130 66 166 40 Q154 28 130 27 Q106 28 94 40 Z" fill="#3a3530" opacity=".85"/>
+              <path d="M120 58 L118 104 M140 58 L142 104" stroke="#d4853f" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="62" y="262" width="136" height="14" fill="url(#rib)"/>
+              <path d="M8 236 L48 238 M212 238 L252 236" stroke="#000" stroke-opacity=".15" stroke-width="10"/>
+              <path d="M88 204 L172 204 L184 254 L76 254 Z" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/>
+              <use href="#db" x="115" y="108" width="30" height="30" fill="#d4853f"/>
+              <text x="130" y="164" text-anchor="middle" font-weight="900" font-size="28" fill="#12161a">DRYHURST</text>
+              <text x="130" y="189" text-anchor="middle" font-weight="900" font-size="28" fill="#d4853f">STRENGTH</text>
+            </g>
+          </svg>
+        </div>
+        <div class="cap-text"><h3>Bone hoodie</h3><p>Midweight fleece in bone, ember drawcords, stacked mark on the chest.</p></div>
+      </article>
+
+      <!-- 03 Cap -->
+      <article class="card">
+        <span class="num">03</span>
+        <div class="stage">
+          <svg viewBox="0 0 260 260">
+            <g filter="url(#drop)" transform="translate(0 20)">
+              <path d="M40 150 Q40 50 130 44 Q220 50 220 150 Z" fill="#1d2329"/>
+              <path d="M40 150 Q40 50 130 44 Q220 50 220 150 Z" fill="url(#shadeX)"/>
+              <path d="M130 44 L130 150 M80 62 Q60 100 64 150 M180 62 Q200 100 196 150" stroke="#000" stroke-opacity=".3" stroke-width="1.4" fill="none"/>
+              <circle cx="130" cy="47" r="5" fill="#d4853f"/>
+              <path d="M28 150 Q130 132 232 150 Q236 176 200 190 Q130 206 60 190 Q24 176 28 150 Z" fill="#12161a"/>
+              <path d="M38 156 Q130 140 222 156 Q224 172 196 182 Q130 196 64 182 Q36 172 38 156 Z" fill="none" stroke="#d4853f" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <text x="130" y="122" text-anchor="middle" font-weight="900" font-size="56" fill="#eee9e1" letter-spacing="1">DS</text>
+              <rect x="108" y="129" width="44" height="4" fill="#d4853f"/>
+            </g>
+          </svg>
+        </div>
+        <div class="cap-text"><h3>Structured cap</h3><p>Black six-panel, raised DS monogram, ember button and brim stitching.</p></div>
+      </article>
+
+      <!-- 04 Beanie -->
+      <article class="card">
+        <span class="num">04</span>
+        <div class="stage">
+          <svg viewBox="0 0 260 260">
+            <g filter="url(#drop)" transform="translate(0 16)">
+              <path d="M50 150 Q50 40 130 36 Q210 40 210 150 Z" fill="#c9793a"/>
+              <path d="M50 150 Q50 40 130 36 Q210 40 210 150 Z" fill="url(#knit)"/>
+              <path d="M50 150 Q50 40 130 36 Q210 40 210 150 Z" fill="url(#shadeX)" opacity=".7"/>
+              <path d="M44 140 L216 140 Q220 140 220 146 L220 196 Q220 202 214 202 L46 202 Q40 202 40 196 L40 146 Q40 140 44 140 Z" fill="#bb6e31"/>
+              <path d="M44 140 L216 140 Q220 140 220 146 L220 196 Q220 202 214 202 L46 202 Q40 202 40 196 L40 146 Q40 140 44 140 Z" fill="url(#rib)"/>
+              <path d="M44 140 L216 140 Q220 140 220 146 L220 196 Q220 202 214 202 L46 202 Q40 202 40 196 L40 146 Q40 140 44 140 Z" fill="url(#shadeX)" opacity=".6"/>
+              <rect x="58" y="157" width="144" height="28" rx="2" fill="#12161a"/>
+              <rect x="60" y="159" width="140" height="24" rx="1" fill="none" stroke="#d4853f" stroke-opacity=".5" stroke-dasharray="2 2"/>
+              <text x="130" y="176" text-anchor="middle" font-weight="900" font-size="14" letter-spacing="1.2" fill="#eee9e1">DRYHURST <tspan fill="#d4853f">STRENGTH</tspan></text>
+            </g>
+          </svg>
+        </div>
+        <div class="cap-text"><h3>Cuffed beanie</h3><p>Ember rib knit for Chicago winters, woven black label on the cuff.</p></div>
+      </article>
+
+      <!-- 05 Shaker -->
+      <article class="card">
+        <span class="num">05</span>
+        <div class="stage">
+          <svg viewBox="0 0 260 300">
+            <g filter="url(#drop)">
+              <path d="M182 44 Q206 44 206 62 Q206 80 182 80" fill="none" stroke="#12161a" stroke-width="7"/>
+              <rect x="84" y="74" width="92" height="214" rx="14" fill="#1d2329"/>
+              <rect x="84" y="74" width="92" height="214" rx="14" fill="url(#shadeX)"/>
+              <rect x="92" y="86" width="6" height="186" rx="3" fill="#fff" opacity=".07"/>
+              <rect x="78" y="40" width="104" height="40" rx="8" fill="#d4853f"/>
+              <rect x="78" y="40" width="104" height="40" rx="8" fill="url(#shadeX)" opacity=".6"/>
+              <rect x="100" y="24" width="60" height="20" rx="6" fill="#12161a"/>
+              <g fill="#9ba6ac" opacity=".7"><rect x="160" y="110" width="8" height="1.5"/><rect x="163" y="130" width="5" height="1.5"/><rect x="160" y="150" width="8" height="1.5"/><rect x="163" y="170" width="5" height="1.5"/><rect x="160" y="190" width="8" height="1.5"/><rect x="163" y="210" width="5" height="1.5"/><rect x="160" y="230" width="8" height="1.5"/></g>
+              <g transform="translate(130 182) rotate(-90)">
+                <text x="0" y="-6" text-anchor="middle" font-weight="900" font-size="34" fill="#eee9e1">DRYHURST</text>
+                <text x="0" y="24" text-anchor="middle" font-weight="900" font-size="34" fill="#d4853f">STRENGTH</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="cap-text"><h3>Shaker bottle</h3><p>Matte black, 28 oz, ember lid. The wordmark runs up the side.</p></div>
+      </article>
+
+      <!-- 06 Towel -->
+      <article class="card">
+        <span class="num">06</span>
+        <div class="stage">
+          <svg viewBox="0 0 260 300">
+            <g filter="url(#drop)" transform="rotate(-4 130 150)">
+              <rect x="54" y="26" width="152" height="252" rx="3" fill="#ece6dc"/>
+              <rect x="54" y="26" width="152" height="252" rx="3" fill="url(#terry)"/>
+              <rect x="54" y="26" width="152" height="252" rx="3" fill="url(#shadeX)" opacity=".45"/>
+              <rect x="54" y="46" width="152" height="7" fill="#d4853f"/>
+              <rect x="54" y="58" width="152" height="2.5" fill="#12161a"/>
+              <rect x="54" y="250" width="152" height="7" fill="#d4853f"/>
+              <rect x="54" y="244" width="152" height="2.5" fill="#12161a"/>
+              <use href="#db" x="104" y="96" width="52" height="52" fill="#12161a" opacity=".9"/>
+              <text x="130" y="194" text-anchor="middle" font-weight="900" font-size="25" fill="#12161a">DRYHURST</text>
+              <text x="130" y="217" text-anchor="middle" font-weight="900" font-size="25" fill="#d4853f">STRENGTH</text>
+              <path d="M54 26 L206 26 L206 34 L54 34 Z" fill="#000" opacity=".05"/>
+            </g>
+          </svg>
+        </div>
+        <div class="cap-text"><h3>Gym towel</h3><p>Bone terry, ember and black hem stripes, embroidered mark.</p></div>
+      </article>
+
+      <!-- 07 Stickers -->
+      <article class="card">
+        <span class="num">07</span>
+        <div class="stage">
+          <svg viewBox="0 0 260 300">
+            <g filter="url(#drop)">
+              <g transform="translate(96 104)">
+                <circle r="66" fill="#f4f0ea"/>
+                <circle r="61" fill="#12161a"/>
+                <circle r="56" fill="none" stroke="#d4853f" stroke-width="2"/>
+                <circle r="38" fill="none" stroke="#2c363e" stroke-width="1"/>
+                <text font-weight="800" font-size="10.5" letter-spacing="2.6" fill="#eee9e1"><textPath href="#badgeRing" textLength="286" lengthAdjust="spacing">DRYHURST STRENGTH · OAK PARK · RIVER FOREST ·</textPath></text>
+                <use href="#db" x="-24" y="-24" width="48" height="48" fill="#d4853f"/>
+              </g>
+              <g transform="translate(196 74) rotate(9)">
+                <rect x="-40" y="-40" width="80" height="80" rx="6" fill="#f4f0ea"/>
+                <rect x="-36" y="-36" width="72" height="72" rx="4" fill="#d4853f"/>
+                <text x="0" y="12" text-anchor="middle" font-weight="900" font-size="40" fill="#12161a">DS</text>
+                <rect x="-16" y="18" width="32" height="3" fill="#12161a"/>
+              </g>
+              <g transform="translate(130 238) rotate(-3)">
+                <rect x="-122" y="-26" width="244" height="52" rx="6" fill="#f4f0ea"/>
+                <rect x="-118" y="-22" width="236" height="44" rx="4" fill="#12161a"/>
+                <rect x="-118" y="-22" width="8" height="44" fill="#d4853f"/>
+                <text x="5" y="6" text-anchor="middle" font-weight="900" font-size="17" fill="#eee9e1">GET STRONG. <tspan fill="#d4853f">THE REST FOLLOWS.</tspan></text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="cap-text"><h3>Die-cut stickers</h3><p>Round badge, DS square, and a tagline strip for bottles and laptops.</p></div>
+      </article>
+
+    </div>
+  </section>
+</div>
+</body>
+</html>
